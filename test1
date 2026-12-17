@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Aroma — Nến Trà Xanh Hương Quế | Green Tea &amp; Cinnamon Candle</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Lora, Be Vietnam Pro, Dancing Script, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Lora:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#faf8f1',
+            'cream-warm': '#f2ede0',
+            forest: '#1e4526',
+            'forest-deep': '#132e18',
+            'forest-mid': '#2b5e35',
+            sage: '#e7efe0',
+            cinnamon: '#9b4f21',
+            'cinnamon-light': '#bf6a36',
+            bamboo: '#c89c4d',
+            'bamboo-light': '#e0c182',
+            gold: '#d4af37',
+            'gold-soft': '#f0d98a',
+            flame: '#f4a929',
+          },
+          fontFamily: {
+            lora: ['"Lora"', 'Georgia', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            playfair: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #faf8f1;
+      color: #1e4526;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    }
+
+    /* Strict SVG display inside aspect-ratio boxes */
+    .svg-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+    .svg-box svg,
+    .svg-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .svg-thumb {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    /* Smooth candle flame flicker */
+    @keyframes candleFlicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.96; }
+      35% { transform: scale(1.06, 0.95) rotate(1.3deg); opacity: 1; }
+      70% { transform: scale(0.96, 1.04) rotate(-0.8deg); opacity: 0.92; }
+    }
+    .flame-animate {
+      transform-origin: center bottom;
+      animation: candleFlicker 2.3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.42; transform: scale(1); }
+      50% { opacity: 0.72; transform: scale(1.08); }
+    }
+    .flame-glow {
+      transform-origin: center center;
+      animation: glowPulse 2.3s ease-in-out infinite;
+    }
+
+    @keyframes toastIn {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Botanical double frame */
+    .botanical-frame {
+      border: 2px solid #2b5e35;
+      box-shadow: inset 0 0 0 5px #faf8f1, inset 0 0 0 6.5px #c89c4d;
+    }
+    .qr-gold-frame {
+      border: 2px solid #d4af37;
+      box-shadow: inset 0 0 0 5px #faf8f1, inset 0 0 0 6.5px #1e4526;
+    }
+
+    /* Balanced 2-line Hero H1 in upright Lora Bold */
+    .hero-h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 700;
+      font-style: normal;
+      font-size: clamp(2.15rem, 4vw, 3.55rem);
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+    }
+
+    /* Deep emerald-forest footer with antique gold double border */
+    .footer-emerald {
+      background: linear-gradient(155deg, #0f2816 0%, #1d4628 55%, #0c2112 100%);
+      border-top: 4px solid #d4af37;
+      box-shadow: inset 0 4px 0 0 #f0d98a;
+    }
+    .footer-gold-title {
+      font-size: clamp(2.8rem, 5.2vw, 4.1rem);
+      background: linear-gradient(90deg, #f5e29e 0%, #d4af37 50%, #f5e29e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
+    }
+    .footer-glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #faf8f1; }
+    ::-webkit-scrollbar-thumb { background: #c89c4d; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #1e4526; }
+  </style>
+</head>
+<body class="antialiased selection:bg-bamboo/30 selection:text-forest overflow-x-hidden">
+
+  <!-- ==================== ANNOUNCEMENT BAR ==================== -->
+  <div id="announce-bar" class="bg-forest text-gold-soft text-[11px] sm:text-xs py-2 px-4 text-center border-b border-gold/30"></div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/15">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-2.5 gap-2 sm:gap-3">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2 shrink-0 group">
+          <div class="p-1 rounded-xl bg-white border border-forest/20 shadow-xs">
+            <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 23 C24 12 31 6 39 6 C37 15 32 21 24 23 Z" fill="#2b5e35"/>
+              <path d="M24 23 C24 13 17 8 9 9 C11 17 16 22 24 23 Z" fill="#c89c4d"/>
+              <path d="M24 24 C21 15 22 7 25 3 C28 9 28 17 24 24 Z" fill="#1e4526"/>
+              <path d="M6 34 Q24 27 42 33" stroke="#1e4526" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M12 39 Q24 34 36 38" stroke="#c89c4d" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-script text-xl sm:text-[26px] font-bold text-forest group-hover:text-forest-mid transition-colors block">Green Aroma</span>
+            <span id="brand-sub" class="text-[9px] uppercase tracking-[0.14em] text-cinnamon font-semibold hidden sm:block"></span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav id="desktop-nav" class="hidden xl:flex items-center gap-5 text-xs font-semibold text-forest"></nav>
+
+        <!-- Language Switcher + QR + Cart + Mobile Menu -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- High-contrast 3-mode toggle: Song ngữ | VI | EN -->
+          <div class="inline-flex items-center bg-white border border-forest/25 rounded-full p-0.5 shadow-xs" role="group" aria-label="Language toggle">
+            <button data-lang="both" type="button" class="lang-pill px-2 sm:px-2.5 py-1 rounded-full text-[10.5px] sm:text-xs font-bold transition-all whitespace-nowrap">Song ngữ</button>
+            <button data-lang="vi" type="button" class="lang-pill px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-bold transition-all">VI</button>
+            <button data-lang="en" type="button" class="lang-pill px-2 py-1 rounded-full text-[10.5px] sm:text-xs font-bold transition-all">EN</button>
+          </div>
+
+          <button id="header-qr-btn" type="button" title="Payment QR" class="hidden sm:inline-flex items-center justify-center p-2 rounded-full bg-white border border-gold/60 text-cinnamon hover:bg-gold-soft/40 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z"/>
+            </svg>
+          </button>
+
+          <button id="open-cart-btn" type="button" class="relative inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full bg-forest text-cream hover:bg-forest-mid transition-colors shadow-xs" aria-label="Cart">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span id="cart-btn-text" class="hidden md:inline text-xs font-semibold"></span>
+            <span id="cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-cinnamon text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" class="xl:hidden p-2 rounded-full bg-white border border-forest/20 text-forest" aria-label="Menu">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden xl:hidden pb-3 pt-2 border-t border-forest/10 space-y-1"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative py-8 sm:py-12 lg:py-16 overflow-hidden bg-gradient-to-b from-cream via-cream to-cream-warm/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="botanical-frame rounded-[2rem] bg-gradient-to-br from-[#faf8f1] via-[#f2ede0] to-[#e7efe0]/85 p-5 sm:p-9 lg:p-12 relative overflow-hidden">
+          <svg class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" viewBox="0 0 1200 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 390 Q260 275 560 350 T1200 295 L1200 600 L0 600 Z" fill="#c9dab9"/>
+            <path d="M0 455 Q330 355 700 435 T1200 395 L1200 600 L0 600 Z" fill="#a8c290" opacity="0.65"/>
+            <path d="M0 520 Q420 440 820 510 T1200 480 L1200 600 L0 600 Z" fill="#1e4526" opacity="0.18"/>
+          </svg>
+          <div id="hero-content" class="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCT CATALOG (8 PRODUCTS) ==================== -->
+    <section id="products" class="py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="catalog-header" class="text-center max-w-2xl mx-auto mb-9"></div>
+
+        <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-xs border border-forest/15 mb-8 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div id="category-filters" class="flex flex-wrap gap-2"></div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="relative flex-1 sm:flex-none">
+                <input id="catalog-search" type="text" class="w-full sm:w-64 pl-9 pr-3 py-2 text-xs sm:text-sm bg-cream border border-forest/20 rounded-full focus:outline-none focus:border-forest-mid" />
+                <svg class="w-4 h-4 text-forest/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </div>
+              <select id="sort-select" class="px-4 py-2 text-xs sm:text-sm bg-cream border border-forest/20 rounded-full focus:outline-none focus:border-forest-mid text-forest font-medium"></select>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-forest/10 flex flex-wrap items-center gap-2">
+            <span id="scent-filter-label" class="text-xs font-semibold text-cinnamon mr-1"></span>
+            <div id="scent-filters" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+        <div id="empty-products" class="hidden text-center py-12 bg-white rounded-3xl border border-forest/15"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3-STEP BILINGUAL SCENT QUIZ ==================== -->
+    <section id="scent-quiz" class="py-14 sm:py-18 bg-cream-warm border-y border-forest/15">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="botanical-frame bg-cream rounded-[2rem] p-5 sm:p-9 shadow-md">
+          <div id="quiz-header" class="text-center max-w-xl mx-auto mb-6"></div>
+          <div id="quiz-dots" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-7 text-xs font-semibold"></div>
+          <div id="quiz-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4-STEP THAI NGUYEN HERITAGE STORY ==================== -->
+    <section id="story" class="py-14 sm:py-18">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="story-header" class="text-center max-w-2xl mx-auto mb-10"></div>
+        <div id="story-steps" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CUSTOMIZABLE PAYMENT QR CARD SECTION ==================== -->
+    <section id="qr-section" class="py-14 sm:py-18 bg-cream-warm/85 border-t border-forest/15">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="qr-section-header" class="text-center mb-7"></div>
+        <div id="qr-section-slot"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DEEP EMERALD-FOREST FOOTER ==================== -->
+  <footer id="site-footer" class="footer-emerald text-[#faf8f1] relative overflow-hidden pt-16 pb-9"></footer>
+
+  <!-- ==================== PRODUCT DETAIL / QUICK-VIEW MODAL ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-forest/70 backdrop-blur-xs">
+    <div class="bg-cream rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-bamboo relative">
+      <button id="close-product-modal" type="button" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white text-forest hover:bg-forest hover:text-white flex items-center justify-center shadow" aria-label="Close">✕</button>
+      <div id="product-modal-content" class="p-5 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PAYMENT QR MODAL ==================== -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-forest/70 backdrop-blur-xs">
+    <div class="bg-cream rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-gold relative p-5 sm:p-7">
+      <button id="close-qr-modal" type="button" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white text-forest hover:bg-forest hover:text-white flex items-center justify-center shadow" aria-label="Close">✕</button>
+      <div id="qr-modal-header" class="text-center mb-4"></div>
+      <div id="qr-modal-slot"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT CART DRAWER ==================== -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-forest/50 backdrop-blur-xs"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div id="cart-drawer-header" class="px-5 py-4 bg-white border-b border-forest/15 flex items-center justify-between"></div>
+    <div class="px-5 py-3 bg-sage border-b border-forest/10">
+      <p id="shipping-progress-text" class="text-xs font-medium text-forest mb-1.5"></p>
+      <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+        <div id="shipping-progress-bar" class="h-full bg-forest-mid transition-all duration-300 rounded-full" style="width: 0%"></div>
+      </div>
+    </div>
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+    <div id="cart-footer" class="p-5 bg-white border-t border-forest/15 space-y-3"></div>
+  </aside>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-forest/70 backdrop-blur-xs">
+    <div class="bg-cream rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-bamboo relative">
+      <button id="close-checkout-modal" type="button" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white text-forest hover:bg-forest hover:text-white flex items-center justify-center shadow" aria-label="Close">✕</button>
+      <div id="checkout-body" class="p-5 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER HISTORY MODAL ==================== -->
+  <div id="orders-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-forest/70 backdrop-blur-xs">
+    <div class="bg-cream rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border-2 border-bamboo relative p-5 sm:p-8">
+      <button id="close-orders-modal" type="button" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white text-forest hover:bg-forest hover:text-white flex items-center justify-center shadow" aria-label="Close">✕</button>
+      <div id="orders-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // Monotonic SVG ID generator so EVERY rendered <svg> has 100% unique <defs> IDs
+    let gaSvgSeq = 0;
+    function nextSvgId(prefix) {
+      return `${prefix}_${++gaSvgSeq}`;
+    }
+
+    // Safe localStorage helpers for Google Sites iframes
+    function safeGet(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSet(key, val) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+    function safeGetStr(key, fallback) {
+      try {
+        return window.localStorage.getItem(key) || fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function safeSetStr(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    // Clipboard copy with hidden textarea fallback
+    function copySafe(text, toastVi, toastEn) {
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(biText(toastVi, toastEn));
+        }).catch(() => {
+          fallbackCopy(text, toastVi, toastEn);
+        });
+        return;
+      }
+      fallbackCopy(text, toastVi, toastEn);
+      function fallbackCopy(t, tv, te) {
+        const ta = document.createElement('textarea');
+        ta.value = t;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { copied = document.execCommand('copy'); } catch (e) { copied = false; }
+        document.body.removeChild(ta);
+        showToast(biText(tv, te), copied ? 'success' : 'error');
+      }
+    }
+
+    // App State
+    const state = {
+      lang: ['both', 'vi', 'en'].includes(safeGetStr('ga_lang_mode', 'both'))
+        ? safeGetStr('ga_lang_mode', 'both')
+        : 'both',
+      category: 'all',
+      scent: 'all',
+      search: '',
+      sort: 'featured',
+      cart: safeGet('ga_cart', []),
+      orders: safeGet('ga_orders', []),
+      promoCode: null,
+      quizStep: 1,
+      quiz: { space: null, mood: null, budget: null },
+      qrConfig: safeGet('ga_qr', {
+        imageData: null,
+        bankName: 'Vietcombank / MB Bank',
+        accountNumber: '',
+        accountHolder: 'GREEN AROMA — THCS PHÚC THUẬN',
+      }),
+      pendingOrderCode: `#GA-2026${Math.floor(1000 + Math.random() * 9000)}`,
+    };
+
+    // Bilingual render helpers
+    function bi(vi, en, opts = {}) {
+      if (state.lang === 'vi') return vi;
+      if (state.lang === 'en') return en;
+      const cls = opts.enCls || 'text-[0.8em] italic font-normal text-cinnamon/85 block leading-snug';
+      if (opts.inline) {
+        return `<span>${vi}</span> <span class="${opts.enCls || 'text-[0.82em] italic font-normal opacity-80'}">/ ${en}</span>`;
+      }
+      return `<span class="block leading-tight">${vi}</span><span class="${cls}">${en}</span>`;
+    }
+    function biText(vi, en) {
+      if (state.lang === 'vi') return vi;
+      if (state.lang === 'en') return en;
+      return `${vi} / ${en}`;
+    }
+    function fmtPrice(n) {
+      const vi = `${n.toLocaleString('vi-VN')}đ`;
+      const en = `${n.toLocaleString('en-US')} VND`;
+      if (state.lang === 'vi') return `<span>${vi}</span>`;
+      if (state.lang === 'en') return `<span>${en}</span>`;
+      return `<span>${vi}</span> <span class="text-[0.76em] italic font-normal text-forest/65">(${en})</span>`;
+    }
+    function fmtPriceRaw(n) {
+      if (state.lang === 'en') return `${n.toLocaleString('en-US')} VND`;
+      if (state.lang === 'vi') return `${n.toLocaleString('vi-VN')}đ`;
+      return `${n.toLocaleString('vi-VN')}đ (${n.toLocaleString('en-US')} VND)`;
+    }
+
+    // ==================== 8 STUDENT-FRIENDLY PRODUCTS (29.000đ – 85.000đ) ====================
+    const PRODUCTS = [
+      {
+        id: 'bamboo-signature',
+        cat: 'bamboo',
+        scents: ['tea', 'warm'],
+        isCandle: true,
+        price: 45000,
+        orig: 60000,
+        weight: '200g',
+        burnVi: '~45 giờ', burnEn: '~45h burn',
+        throwLevel: 5,
+        badgeVi: 'Bán chạy', badgeEn: 'Best Seller',
+        nameVi: 'Nến Trà Xanh Hương Quế – Ống Tre',
+        nameEn: 'Green Tea & Cinnamon Bamboo Candle',
+        shortVi: 'Trà xanh Thái Nguyên • Quế rừng • Gỗ ấm',
+        shortEn: 'Thai Nguyen green tea • Cinnamon • Soft wood',
+        descVi: 'Sản phẩm biểu tượng của Green Aroma — hòa quyện lá trà xanh Thái Nguyên thanh mát và quế rừng ấm nồng trong ống tre tự nhiên.',
+        descEn: 'Signature Green Aroma blend uniting crisp Thai Nguyen green tea leaves with warm forest cinnamon in a natural bamboo tube.',
+        notes: {
+          topVi: 'Lá trà xanh Thái Nguyên', topEn: 'Thai Nguyen green tea leaf',
+          midVi: 'Vỏ quế rừng ấm nồng', midEn: 'Warm forest cinnamon bark',
+          baseVi: 'Gỗ mộc & mật ong nhẹ', baseEn: 'Soft wood & light honey',
+        },
+        quiz: { spaces: ['living', 'bedroom', 'gift'], moods: ['fresh', 'warm'], budget: 'mid' },
+      },
+      {
+        id: 'jasmine-tea',
+        cat: 'bamboo',
+        scents: ['tea', 'floral'],
+        isCandle: true,
+        price: 42000,
+        orig: 55000,
+        weight: '200g',
+        burnVi: '~45 giờ', burnEn: '~45h burn',
+        throwLevel: 4,
+        badgeVi: 'Hoa dịu', badgeEn: 'Floral Calm',
+        nameVi: 'Nến Hoa Nhài Trà Xanh – Ống Tre',
+        nameEn: 'Jasmine Green Tea Bamboo Candle',
+        shortVi: 'Hoa nhài trắng • Trà xanh • Cúc dịu',
+        shortEn: 'White jasmine • Green tea • Chamomile',
+        descVi: 'Hương hoa nhài trắng nở đêm hòa quyện cùng lá trà xanh tinh khôi, xua tan căng thẳng và giúp giấc ngủ sâu êm ái.',
+        descEn: 'Night-blooming jasmine wrapped around crisp green tea leaves to melt away tension and invite restful sleep.',
+        notes: {
+          topVi: 'Lá trà xanh tươi', topEn: 'Fresh green tea leaf',
+          midVi: 'Hoa nhài trắng nở đêm', midEn: 'Night-blooming jasmine',
+          baseVi: 'Hoa cúc & xạ sạch', baseEn: 'Chamomile & clean musk',
+        },
+        quiz: { spaces: ['bedroom', 'gift'], moods: ['calm'], budget: 'mid' },
+      },
+      {
+        id: 'sandalwood-blacktea',
+        cat: 'bamboo',
+        scents: ['tea', 'woody'],
+        isCandle: true,
+        price: 48000,
+        orig: 65000,
+        weight: '200g',
+        burnVi: '~46 giờ', burnEn: '~46h burn',
+        throwLevel: 4,
+        badgeVi: 'Gỗ trầm', badgeEn: 'Woody',
+        nameVi: 'Nến Gỗ Đàn Hương & Trà Đen',
+        nameEn: 'Sandalwood & Black Tea Candle',
+        shortVi: 'Gỗ đàn hương • Trà đen rang • Hổ phách',
+        shortEn: 'Sandalwood • Roasted black tea • Amber',
+        descVi: 'Tầng hương gỗ đàn hương trầm ấm kết hợp trà đen đậm vị, tạo không gian sang trọng, tĩnh tâm cho góc đọc sách.',
+        descEn: 'Warm, grounding sandalwood paired with rich roasted black tea for a serene, sophisticated reading nook.',
+        notes: {
+          topVi: 'Trà đen rang nhẹ', topEn: 'Lightly roasted black tea',
+          midVi: 'Gỗ đàn hương mịn', midEn: 'Creamy sandalwood',
+          baseVi: 'Hổ phách & rêu sồi', baseEn: 'Amber & oakmoss',
+        },
+        quiz: { spaces: ['living', 'study'], moods: ['warm', 'calm'], budget: 'mid' },
+      },
+      {
+        id: 'peppermint-orange',
+        cat: 'bamboo',
+        scents: ['fresh'],
+        isCandle: true,
+        price: 39000,
+        orig: 52000,
+        weight: '180g',
+        burnVi: '~40 giờ', burnEn: '~40h burn',
+        throwLevel: 5,
+        badgeVi: 'Tỉnh táo', badgeEn: 'Fresh Pick',
+        nameVi: 'Nến Bạc Hà Cam Ngọt',
+        nameEn: 'Peppermint & Sweet Orange Candle',
+        shortVi: 'Bạc hà mát lạnh • Cam ngọt • Chanh vàng',
+        shortEn: 'Cool peppermint • Sweet orange • Lemon',
+        descVi: 'Năng lượng tươi mới từ tinh dầu bạc hà và vỏ cam ngọt chín mọng giúp tỉnh táo, tăng tập trung khi ôn bài.',
+        descEn: 'Bright peppermint and juicy sweet orange lift your mood and sharpen focus during long study sessions.',
+        notes: {
+          topVi: 'Lá bạc hà mát lạnh', topEn: 'Cool crisp peppermint',
+          midVi: 'Vỏ cam ngọt mọng nước', midEn: 'Sweet ripe orange peel',
+          baseVi: 'Trà xanh thanh sạch', baseEn: 'Clean green tea base',
+        },
+        quiz: { spaces: ['study', 'living'], moods: ['fresh'], budget: 'mid' },
+      },
+      {
+        id: 'star-anise-pomelo',
+        cat: 'bamboo',
+        scents: ['warm'],
+        isCandle: true,
+        price: 45000,
+        orig: 60000,
+        weight: '200g',
+        burnVi: '~45 giờ', burnEn: '~45h burn',
+        throwLevel: 5,
+        badgeVi: 'Ấm áp', badgeEn: 'Warm Spice',
+        nameVi: 'Nến Quế Hồi & Vỏ Bưởi Ấm Áp',
+        nameEn: 'Star Anise Cinnamon & Pomelo Candle',
+        shortVi: 'Quế hồi • Vỏ bưởi sấy • Gỗ tuyết tùng',
+        shortEn: 'Star anise • Dried pomelo • Cedar',
+        descVi: 'Hương hoa hồi và quế nồng ấm hòa cùng nét thanh tao của vỏ bưởi Việt — lý tưởng cho những buổi tối se lạnh.',
+        descEn: 'Cozy star anise and cinnamon lifted by fragrant Vietnamese pomelo peel — perfect for crisp evenings.',
+        notes: {
+          topVi: 'Vỏ bưởi thơm thanh', topEn: 'Aromatic pomelo peel',
+          midVi: 'Quế rừng & hoa hồi', midEn: 'Forest cinnamon & star anise',
+          baseVi: 'Gỗ tuyết tùng ấm', baseEn: 'Warm cedarwood',
+        },
+        quiz: { spaces: ['living', 'bedroom'], moods: ['warm'], budget: 'mid' },
+      },
+      {
+        id: 'mini-duo-set',
+        cat: 'gift',
+        scents: ['tea', 'warm'],
+        isCandle: true,
+        price: 85000,
+        orig: 105000,
+        weight: '2 × 120g',
+        burnVi: 'Tổng ~55 giờ', burnEn: '~55h total',
+        throwLevel: 5,
+        badgeVi: 'Quà tặng', badgeEn: 'Gift Set',
+        nameVi: 'Combo 2 Ống Tre Mini Thư Giãn',
+        nameEn: 'Mini Bamboo Candle Duo Gift Set',
+        shortVi: '2 Ống tre mini • Hộp kraft • Thiệp tay',
+        shortEn: '2 Mini bamboo tubes • Kraft box • Card',
+        descVi: 'Bộ quà tặng đôi xinh xắn gồm 2 ống tre mini hương bán chạy nhất kèm hộp giấy kraft buộc dây thừng và thiệp chúc viết tay.',
+        descEn: 'Charming duo gift box with 2 bestselling mini bamboo candles tied with rustic twine and a free handwritten card.',
+        notes: {
+          topVi: 'Trà Xanh Hương Quế + Hoa Nhài', topEn: 'Green Tea Cinnamon + Jasmine',
+          midVi: 'Hộp kraft mỹ thuật thân thiện môi trường', midEn: 'Eco-friendly kraft gift box',
+          baseVi: 'Tặng kèm thiệp tay miễn phí', baseEn: 'Free handwritten greeting card',
+        },
+        quiz: { spaces: ['gift', 'living'], moods: ['fresh', 'warm', 'calm'], budget: 'gift' },
+      },
+      {
+        id: 'wick-trimmer',
+        cat: 'acc',
+        scents: [],
+        isCandle: false,
+        price: 35000,
+        orig: 48000,
+        weight: '85g',
+        badgeVi: 'Phụ kiện', badgeEn: 'Accessory',
+        nameVi: 'Kéo Cắt Bấc Nến Cổ Điển',
+        nameEn: 'Vintage Brass Wick Trimmer',
+        shortVi: 'Thép mạ đồng thau • Khay hứng muội bấc',
+        shortEn: 'Brushed brass steel • Soot-catcher head',
+        descVi: 'Kéo cắt bấc dáng cong cổ điển màu vàng đồng sang trọng, tích hợp khay hứng muội bấc giúp cắt gọn 5mm an toàn, nến cháy đều không khói đen.',
+        descEn: 'Ergonomic angled brass wick trimmer with an integrated soot-catcher tray to cleanly trim wicks to 5mm and prevent black smoke.',
+        specs: {
+          matVi: 'Thép không gỉ mạ đồng thau', matEn: 'Brushed brass-plated steel',
+          sizeVi: 'Dài 18 cm', sizeEn: '18 cm length',
+          weightVi: '85g', weightEn: '85g',
+        },
+        notes: {
+          topVi: 'Tay cầm vòng tròn cổ điển êm tay', topEn: 'Ergonomic vintage loop handles',
+          midVi: 'Đầu cắt cong gập thông minh', midEn: 'Angled bent cutting head',
+          baseVi: 'Khay tròn hứng trọn vụn bấc cháy', baseEn: 'Built-in round soot-catcher tray',
+        },
+      },
+      {
+        id: 'coaster',
+        cat: 'acc',
+        scents: [],
+        isCandle: false,
+        price: 29000,
+        orig: 40000,
+        weight: '110g',
+        badgeVi: 'Giá mềm', badgeEn: 'Best Value',
+        nameVi: 'Đĩa Lót Nến Ống Tre Thủ Công',
+        nameEn: 'Handcrafted Bamboo & Woven Coaster',
+        shortVi: 'Vành tre tự nhiên • Lòng cói đan thủ công',
+        shortEn: 'Natural bamboo rim • Woven rattan deck',
+        descVi: 'Đĩa lót nến tròn thủ công kết hợp vành tre đánh bóng tự nhiên, dây thừng bện viền và lòng mây cói đan cách nhiệt, bảo vệ mặt bàn hiệu quả.',
+        descEn: 'Round handcrafted candle coaster featuring a honey-bamboo rim, braided hemp accent, and heat-resistant woven rattan center.',
+        specs: {
+          matVi: 'Tre tự nhiên & cói đan', matEn: 'Natural bamboo & woven rattan',
+          sizeVi: 'Đường kính 11 cm × Cao 2 cm', sizeEn: '11 cm Ø × 2 cm height',
+          weightVi: '110g', weightEn: '110g',
+        },
+        notes: {
+          topVi: 'Vành tre tròn bo mép chống tràn sáp', topEn: 'Raised beveled bamboo rim',
+          midVi: 'Lòng cói mây đan đồng tâm cách nhiệt', midEn: 'Concentric woven rattan deck',
+          baseVi: 'Tôn vẻ mộc mạc cho góc nến thư giãn', baseEn: 'Rustic botanical tabletop styling',
+        },
+      },
+    ];
+
+    const CATS = [
+      { id: 'all', vi: 'Tất cả', en: 'All' },
+      { id: 'bamboo', vi: 'Nến ống tre', en: 'Bamboo Candles' },
+      { id: 'gift', vi: 'Bộ quà tặng', en: 'Gift Sets' },
+      { id: 'acc', vi: 'Phụ kiện', en: 'Accessories' },
+    ];
+    const SCENTS = [
+      { id: 'all', vi: 'Tất cả mùi', en: 'All Scents' },
+      { id: 'tea', vi: 'Trà xanh', en: 'Green Tea' },
+      { id: 'warm', vi: 'Quế & Ấm', en: 'Warm Spice' },
+      { id: 'floral', vi: 'Hoa dịu', en: 'Floral' },
+      { id: 'fresh', vi: 'Bạc hà / Cam', en: 'Mint / Citrus' },
+      { id: 'woody', vi: 'Gỗ trầm', en: 'Woody' },
+    ];
+
+    // ==================== PURE INLINE SVG ILLUSTRATION ENGINE (UNIQUE IDs) ====================
+    function renderProductSVG(productId, engraveText = '') {
+      const id = productId;
+      const gBg = nextSvgId('bg');
+      const gTool = nextSvgId('tool');
+      const gSpec = nextSvgId('spec');
+      const gTray = nextSvgId('tray');
+      const gRim = nextSvgId('rim');
+      const gTop = nextSvgId('top');
+      const gBam = nextSvgId('bam');
+      const gGlow = nextSvgId('glow');
+      const cpRattan = nextSvgId('cpr');
+      const safeEng = engraveText ? engraveText.replace(/[<>&"]/g, '') : '';
+
+      // 1) FIXED: KÉO CẮT BẤC NẾN CỔ ĐIỂN (Vintage Brass Wick Trimmer)
+      if (id === 'wick-trimmer') {
+        return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kéo cắt bấc nến cổ điển / Vintage Brass Wick Trimmer">
+  <defs>
+    <linearGradient id="${gBg}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f8f1"/>
+      <stop offset="100%" stop-color="#e6efe0"/>
+    </linearGradient>
+    <linearGradient id="${gTool}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1d78f"/>
+      <stop offset="38%" stop-color="#c89c4d"/>
+      <stop offset="72%" stop-color="#9e7430"/>
+      <stop offset="100%" stop-color="#76531f"/>
+    </linearGradient>
+    <linearGradient id="${gSpec}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff4cc"/>
+      <stop offset="100%" stop-color="#c89c4d"/>
+    </linearGradient>
+    <radialGradient id="${gTray}" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#f4dca0"/>
+      <stop offset="65%" stop-color="#b88d42"/>
+      <stop offset="100%" stop-color="#7c5721"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Clean light botanical studio backdrop -->
+  <rect x="0" y="0" width="320" height="260" rx="18" fill="url(#${gBg})"/>
+  <path d="M0 198 Q105 182 200 194 T320 184 L320 260 L0 260 Z" fill="#dae6d2" opacity="0.65"/>
+
+  <!-- Tabletop contact shadow -->
+  <ellipse cx="164" cy="196" rx="108" ry="18" fill="rgba(29, 59, 34, 0.16)"/>
+
+  <!-- Subtle botanical garnish at opposite bottom-right corner (non-obstructing) -->
+  <g transform="translate(226, 184)">
+    <path d="M4 22 C18 4 38 0 48 10 C36 22 18 26 4 22 Z" fill="#2b5e35"/>
+    <path d="M6 21 Q25 13 46 11" stroke="#1e4526" stroke-width="1.2" fill="none"/>
+    <path d="M18 24 C30 18 44 20 50 28 C38 34 26 32 18 24 Z" fill="#5e8c54"/>
+    <circle cx="8" cy="16" r="4" fill="#f3e6c8"/>
+    <circle cx="14" cy="11" r="3.4" fill="#faf3e0"/>
+    <circle cx="11" cy="14" r="1.6" fill="#d4af37"/>
+  </g>
+
+  <!-- Angled Vintage Brass Wick Trimmer Scissor (upper-right handles -> lower-left bent cutter) -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- LOWER ARM: runs from lower loop handle (244,116) to pivot (148,144) -->
+    <path d="M235 120 L148 144" stroke="url(#${gTool})" stroke-width="8.5" fill="none"/>
+    <path d="M234 118.5 L149 142.5" stroke="#f7e4aa" stroke-width="1.6" opacity="0.7" fill="none"/>
+
+    <!-- UPPER ARM: runs from upper loop handle (224,80) to pivot (148,144) -->
+    <path d="M217 85 L148 144" stroke="url(#${gTool})" stroke-width="8.5" fill="none"/>
+    <path d="M216 83.5 L149 142" stroke="#fff3c7" stroke-width="1.6" opacity="0.75" fill="none"/>
+
+    <!-- BENT LOWER BLADE extending horizontally left to circular soot-catcher tray -->
+    <path d="M148 144 L126 164 L96 167" stroke="url(#${gTool})" stroke-width="9" fill="none"/>
+    <path d="M146 143 L125 162.5 L98 165.5" stroke="#f6e09f" stroke-width="1.5" opacity="0.7" fill="none"/>
+
+    <!-- Rounded Soot-Catcher Spoon / Disc Tray -->
+    <ellipse cx="82" cy="168" rx="22" ry="12" transform="rotate(-8 82 168)" fill="#6f4d1c"/>
+    <ellipse cx="82" cy="165" rx="21.5" ry="11.5" transform="rotate(-8 82 165)" fill="url(#${gTray})" stroke="#8e6728" stroke-width="1.5"/>
+    <ellipse cx="82" cy="165" rx="15" ry="7.2" transform="rotate(-8 82 165)" fill="#8c6629" opacity="0.52"/>
+    <!-- Curled dark trimmed wick piece resting inside the tray -->
+    <path d="M74 166 C78 160 85 169 90 163" stroke="#241b13" stroke-width="2.6" fill="none"/>
+    <circle cx="90" cy="162.5" r="1.4" fill="#d97706"/>
+
+    <!-- SHARP BEVELED UPPER BLADE angled slightly open above the catcher tray -->
+    <path d="M148 144 L118 142 L91 148 L119 152 L148 148 Z" fill="url(#${gSpec})" stroke="#805c22" stroke-width="1.3"/>
+    <path d="M146 144 L94 148" stroke="#fff9e2" stroke-width="1.2" opacity="0.85"/>
+    <!-- Tiny specular glint dot on blade edge -->
+    <circle cx="104" cy="147.5" r="2.2" fill="#ffffff" opacity="0.9"/>
+
+    <!-- RAISED BRASS PIVOT RIVET SCREW -->
+    <circle cx="148" cy="144" r="7.5" fill="#704d1b"/>
+    <circle cx="148" cy="143" r="6.5" fill="url(#${gTray})" stroke="#f2d892" stroke-width="1.2"/>
+    <line x1="144.2" y1="141.2" x2="151.8" y2="144.8" stroke="#5e3e13" stroke-width="1.4"/>
+
+    <!-- TWO SMOOTH BRUSHED-BRASS FINGER LOOP HANDLES (upper-right) -->
+    <!-- Upper loop handle -->
+    <g transform="rotate(-28 236 76)">
+      <ellipse cx="236" cy="76" rx="22" ry="13.5" fill="none" stroke="url(#${gTool})" stroke-width="8"/>
+      <ellipse cx="236" cy="75" rx="22" ry="13.5" fill="none" stroke="#fff2c4" stroke-width="1.4" opacity="0.72"/>
+    </g>
+    <!-- Lower loop handle -->
+    <g transform="rotate(-12 256 116)">
+      <ellipse cx="256" cy="116" rx="22" ry="13.5" fill="none" stroke="url(#${gTool})" stroke-width="8"/>
+      <ellipse cx="256" cy="115" rx="22" ry="13.5" fill="none" stroke="#fff2c4" stroke-width="1.4" opacity="0.7"/>
+    </g>
+  </g>
+</svg>`;
+      }
+
+      // 2) FIXED: ĐĨA LÓT NẾN ỐNG TRE THỦ CÔNG (Handcrafted Bamboo & Woven Coaster)
+      if (id === 'coaster') {
+        return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Đĩa lót nến ống tre thủ công / Handcrafted Bamboo & Woven Coaster">
+  <defs>
+    <linearGradient id="${gBg}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f8f1"/>
+      <stop offset="100%" stop-color="#e6efe0"/>
+    </linearGradient>
+    <linearGradient id="${gRim}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9e733b"/>
+      <stop offset="28%" stop-color="#e0c182"/>
+      <stop offset="68%" stop-color="#b5894b"/>
+      <stop offset="100%" stop-color="#7e582b"/>
+    </linearGradient>
+    <linearGradient id="${gTop}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ebd298"/>
+      <stop offset="100%" stop-color="#b98e4e"/>
+    </linearGradient>
+    <clipPath id="${cpRattan}">
+      <ellipse cx="160" cy="150" rx="76" ry="23"/>
+    </clipPath>
+  </defs>
+
+  <!-- Clean light botanical studio backdrop -->
+  <rect x="0" y="0" width="320" height="260" rx="18" fill="url(#${gBg})"/>
+  <path d="M0 198 Q105 182 200 194 T320 184 L320 260 L0 260 Z" fill="#dae6d2" opacity="0.65"/>
+
+  <!-- Ground contact shadow beneath coaster -->
+  <ellipse cx="160" cy="186" rx="98" ry="26" fill="rgba(29, 59, 34, 0.16)"/>
+
+  <!-- Natural garnish upper-left: 2 overlapping fresh green tea leaves (NOT blocking coaster center) -->
+  <g transform="translate(48, 92)">
+    <path d="M44 40 C26 18 14 10 4 4 C4 22 18 38 44 40 Z" fill="#2b5e35"/>
+    <path d="M6 6 C18 18 30 28 42 38" stroke="#183d1f" stroke-width="1.3" fill="none"/>
+    <path d="M48 44 C38 22 36 8 42 0 C54 12 58 28 48 44 Z" fill="#5e8f52"/>
+    <path d="M42 2 C46 16 48 28 48 42" stroke="#1e4526" stroke-width="1.2" fill="none"/>
+  </g>
+
+  <!-- HANDCRAFTED ROUND BAMBOO & WOVEN COASTER (3/4 Isometric View) -->
+  <!-- 1. Raised cylindrical outer bamboo rim wall (24px tall) -->
+  <path d="M68 150 L68 174 A92 30 0 0 0 252 174 L252 150 A92 30 0 0 1 68 150 Z" fill="url(#${gRim})" stroke="#734f23" stroke-width="1.2"/>
+  <!-- Fine vertical bamboo grain lines -->
+  <g stroke="#6c491e" stroke-width="1" opacity="0.28">
+    <line x1="88" y1="164" x2="88" y2="188"/>
+    <line x1="112" y1="173" x2="112" y2="196"/>
+    <line x1="138" y1="178" x2="138" y2="201"/>
+    <line x1="164" y1="180" x2="164" y2="203"/>
+    <line x1="190" y1="178" x2="190" y2="201"/>
+    <line x1="216" y1="172" x2="216" y2="195"/>
+    <line x1="236" y1="164" x2="236" y2="187"/>
+  </g>
+  <!-- Delicate braided hemp rope ring around middle of bamboo rim -->
+  <path d="M68 162 A92 30 0 0 0 252 162" fill="none" stroke="#d9be8c" stroke-width="4.2" stroke-dasharray="6 3"/>
+  <path d="M68 163.5 A92 30 0 0 0 252 163.5" fill="none" stroke="#855f2e" stroke-width="1.2" opacity="0.65"/>
+
+  <!-- 2. Top beveled bamboo rim lip -->
+  <ellipse cx="160" cy="150" rx="92" ry="30" fill="url(#${gTop})" stroke="#7e582b" stroke-width="1.2"/>
+  <!-- Subtle specular highlight on front lip -->
+  <path d="M88 169 A92 30 0 0 0 232 169" fill="none" stroke="#fff4d2" stroke-width="1.8" opacity="0.65"/>
+
+  <!-- 3. Recessed woven rattan / seagrass inner deck (clipped cleanly) -->
+  <ellipse cx="160" cy="150" rx="76" ry="23" fill="#ebd4a4" stroke="#9c763e" stroke-width="1.5"/>
+  <g clip-path="url(#${cpRattan})">
+    <!-- Alternating concentric woven rings -->
+    <ellipse cx="160" cy="150" rx="70" ry="21" fill="none" stroke="#cba66a" stroke-width="4"/>
+    <ellipse cx="160" cy="150" rx="59" ry="17.5" fill="none" stroke="#9c763e" stroke-width="2.2"/>
+    <ellipse cx="160" cy="150" rx="48" ry="14" fill="none" stroke="#cba66a" stroke-width="3.6"/>
+    <ellipse cx="160" cy="150" rx="36" ry="10.5" fill="none" stroke="#9c763e" stroke-width="2"/>
+    <ellipse cx="160" cy="150" rx="24" ry="7" fill="none" stroke="#cba66a" stroke-width="3.2"/>
+    <ellipse cx="160" cy="150" rx="12" ry="3.5" fill="#cba66a"/>
+    <!-- Radial wicker stitch lines -->
+    <g stroke="#8e6932" stroke-width="1.1" opacity="0.45">
+      <line x1="160" y1="126" x2="160" y2="174"/>
+      <line x1="84" y1="150" x2="236" y2="150"/>
+      <line x1="106" y1="133" x2="214" y2="167"/>
+      <line x1="214" y1="133" x2="106" y2="167"/>
+      <line x1="130" y1="128" x2="190" y2="172"/>
+      <line x1="190" y1="128" x2="130" y2="172"/>
+    </g>
+    <!-- Inner shadow crescent along back inner wall for 3D dish depth -->
+    <path d="M84 150 A76 23 0 0 1 236 150 A76 18 0 0 0 84 150 Z" fill="#6b4a20" opacity="0.3"/>
+  </g>
+
+  <!-- 4. Tiny embossed leaf etched subtly on front bamboo rim edge -->
+  <g transform="translate(160, 189)" opacity="0.78">
+    <path d="M-8 0 C-4 -5 4 -5 8 0 C4 4 -4 4 -8 0 Z" fill="#6b491f"/>
+    <line x1="-6" y1="0" x2="6" y2="0" stroke="#e0c182" stroke-width="0.9"/>
+  </g>
+
+  <!-- 5. Natural garnish lower-right: 2 short rustic cinnamon sticks -->
+  <g transform="translate(226, 174)">
+    <g transform="rotate(14 26 10)">
+      <rect x="0" y="0" width="52" height="12" rx="6" fill="#9b4f21"/>
+      <rect x="2" y="4" width="48" height="4" fill="#bf6a36" opacity="0.5"/>
+      <circle cx="5" cy="6" r="5" fill="#5e2c11"/>
+    </g>
+    <g transform="rotate(24 22 24)">
+      <rect x="4" y="14" width="50" height="12" rx="6" fill="#823f18"/>
+      <circle cx="9" cy="20" r="5" fill="#4c210b"/>
+    </g>
+    <path d="M24 2 L32 30" stroke="#d9be8c" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>`;
+      }
+
+      // 3) DUO GIFT SET (mini-duo-set)
+      if (id === 'mini-duo-set') {
+        return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Combo 2 Ống Tre Mini">
+  <defs>
+    <linearGradient id="${gBg}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f7f8f1"/><stop offset="100%" stop-color="#e6efe0"/></linearGradient>
+    <linearGradient id="${gBam}" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c5d2c"/><stop offset="32%" stop-color="#d8ba76"/><stop offset="72%" stop-color="#b48b49"/><stop offset="100%" stop-color="#6c4d21"/></linearGradient>
+  </defs>
+  <rect width="320" height="260" rx="18" fill="url(#${gBg})"/>
+  <ellipse cx="160" cy="214" rx="108" ry="18" fill="rgba(29,59,34,0.16)"/>
+  <rect x="52" y="88" width="216" height="124" rx="14" fill="#d8c094" stroke="#9e7a41" stroke-width="1.6"/>
+  <rect x="64" y="100" width="192" height="100" rx="9" fill="#faf8f1"/>
+  <rect x="86" y="114" width="60" height="76" rx="9" fill="url(#${gBam})"/>
+  <ellipse cx="116" cy="114" rx="30" ry="7" fill="#f6edd9"/>
+  <path d="M86 150 Q116 158 146 150" stroke="#9b4f21" stroke-width="3.2" fill="none"/>
+  <rect x="174" y="114" width="60" height="76" rx="9" fill="url(#${gBam})"/>
+  <ellipse cx="204" cy="114" rx="30" ry="7" fill="#f6edd9"/>
+  <path d="M174 150 Q204 158 234 150" stroke="#1e4526" stroke-width="3.2" fill="none"/>
+  <path d="M160 88 C130 56 106 76 138 88 Z" fill="#1e4526"/>
+  <path d="M160 88 C190 56 214 76 182 88 Z" fill="#2b5e35"/>
+  <circle cx="160" cy="86" r="6" fill="#c89c4d"/>
+  <text x="160" y="50" text-anchor="middle" font-family="Dancing Script, cursive" font-size="24" fill="#1e4526" font-weight="700">Green Aroma</text>
+  ${safeEng ? `<text x="160" y="192" text-anchor="middle" font-family="Dancing Script, cursive" font-size="14" fill="#9b4f21" font-weight="700">${safeEng}</text>` : ''}
+</svg>`;
+      }
+
+      // 4) ALL 5 BAMBOO TUBE CANDLES (unique defs IDs + safe padding + custom engraving preview)
+      let garnish = '';
+      if (id === 'bamboo-signature') {
+        garnish = `<g transform="translate(202, 180) rotate(-16)"><rect width="58" height="13" rx="6" fill="#bf6a36"/><rect x="8" y="12" width="54" height="13" rx="6" fill="#9b4f21"/></g>`;
+      } else if (id === 'jasmine-tea') {
+        garnish = `<g transform="translate(226, 190)"><circle cx="0" cy="-9" r="6" fill="#fff"/><circle cx="9" cy="0" r="6" fill="#fff"/><circle cx="0" cy="9" r="6" fill="#fff"/><circle cx="-9" cy="0" r="6" fill="#fff"/><circle cx="0" cy="0" r="4" fill="#f4a929"/></g>`;
+      } else if (id === 'sandalwood-blacktea') {
+        garnish = `<rect x="206" y="182" width="56" height="16" rx="5" fill="#7a4c28"/><line x1="210" y1="188" x2="256" y2="188" stroke="#c89c4d" stroke-width="1.2" opacity="0.6"/>`;
+      } else if (id === 'peppermint-orange') {
+        garnish = `<g transform="translate(228, 188)"><circle r="17" fill="#d97706"/><circle r="13.5" fill="#fbbf24"/><line x1="-12" y1="0" x2="12" y2="0" stroke="#d97706" stroke-width="1.2"/><line x1="0" y1="-12" x2="0" y2="12" stroke="#d97706" stroke-width="1.2"/></g>`;
+      } else if (id === 'star-anise-pomelo') {
+        garnish = `<g transform="translate(228, 188)" fill="#7d3c16"><ellipse rx="14" ry="5"/><ellipse rx="14" ry="5" transform="rotate(45)"/><ellipse rx="14" ry="5" transform="rotate(90)"/><ellipse rx="14" ry="5" transform="rotate(135)"/><circle r="4" fill="#c89c4d"/></g>`;
+      }
+
+      const engOverlay = safeEng
+        ? `<g><rect x="114" y="150" width="92" height="24" rx="5" fill="#4e3616" opacity="0.22"/><text x="160" y="166" text-anchor="middle" font-family="Dancing Script, cursive" font-size="14" fill="#2c1d09" font-weight="700">${safeEng}</text></g>`
+        : '';
+
+      return `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Green Aroma Bamboo Candle">
+  <defs>
+    <linearGradient id="${gBg}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f7f8f1"/><stop offset="100%" stop-color="#e6efe0"/></linearGradient>
+    <linearGradient id="${gBam}" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#755928"/><stop offset="28%" stop-color="#cfb16a"/><stop offset="65%" stop-color="#e2c885"/><stop offset="100%" stop-color="#65491e"/></linearGradient>
+    <radialGradient id="${gGlow}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe082" stop-opacity="0.95"/><stop offset="48%" stop-color="#f4a929" stop-opacity="0.4"/><stop offset="100%" stop-color="#f4a929" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="320" height="260" rx="18" fill="url(#${gBg})"/>
+  <path d="M0 198 Q105 182 200 194 T320 184 L320 260 L0 260 Z" fill="#dae6d2" opacity="0.65"/>
+  <ellipse cx="160" cy="212" rx="78" ry="15" fill="rgba(29,59,34,0.16)"/>
+  <circle cx="160" cy="58" r="46" fill="url(#${gGlow})" class="flame-glow"/>
+  <g class="flame-animate">
+    <path d="M160 32 C170 46 170 60 160 66 C150 60 150 46 160 32 Z" fill="#f4a929"/>
+    <path d="M160 41 C165 50 165 59 160 63 C155 59 155 50 160 41 Z" fill="#fff8dc"/>
+  </g>
+  <rect x="158.5" y="64" width="3" height="11" fill="#2c1b10"/>
+  <path d="M104 82 L216 82 L214 198 C214 208 190 215 160 215 C130 215 106 208 106 198 Z" fill="url(#${gBam})"/>
+  <g stroke="#5e441b" stroke-width="1" opacity="0.24">
+    <line x1="122" y1="90" x2="122" y2="205"/><line x1="146" y1="92" x2="146" y2="210"/>
+    <line x1="176" y1="92" x2="176" y2="210"/><line x1="198" y1="90" x2="198" y2="205"/>
+  </g>
+  <ellipse cx="160" cy="82" rx="56" ry="13" fill="#e0c182" stroke="#85622e" stroke-width="1.5"/>
+  <ellipse cx="160" cy="82" rx="46" ry="9.5" fill="#faf4e4"/>
+  <path d="M104 134 Q160 148 216 134" stroke="#d5b887" stroke-width="5" fill="none"/>
+  <path d="M104 140 Q160 154 216 140" stroke="#b08b55" stroke-width="4.5" fill="none"/>
+  <g transform="translate(162, 143)">
+    <path d="M14 2 C2 -8 -10 -2 2 8 Z" fill="none" stroke="#d5b887" stroke-width="3.2"/>
+    <path d="M14 2 C26 -8 38 -2 26 8 Z" fill="none" stroke="#d5b887" stroke-width="3.2"/>
+  </g>
+  ${engOverlay}
+  <path d="M62 192 C78 168 100 162 114 176 C96 194 78 198 62 192 Z" fill="#2b5e35"/>
+  ${garnish}
+</svg>`;
+    }
+
+    // ==================== TOAST ====================
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl ${type === 'error' ? 'bg-red-700' : 'bg-forest'} text-cream text-xs sm:text-sm shadow-xl max-w-sm border border-gold/40`;
+      el.innerHTML = `<span class="text-gold-soft font-bold">${type === 'error' ? '!' : '✓'}</span><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2800);
+    }
+
+    // ==================== RENDER CHROME (HEADER, HERO, STORY, FOOTER) ====================
+    function renderChrome() {
+      document.querySelectorAll('.lang-pill').forEach((btn) => {
+        const active = btn.dataset.lang === state.lang;
+        btn.className = `lang-pill px-2 sm:px-2.5 py-1 rounded-full text-[10.5px] sm:text-xs font-bold transition-all whitespace-nowrap ${
+          active ? 'bg-forest text-gold-soft shadow-xs' : 'text-forest/75 hover:text-forest'
+        }`;
+      });
+
+      document.getElementById('announce-bar').innerHTML = bi(
+        '🌿 Freeship đơn từ 150.000đ • Mã HOCSINH15 giảm 15% • Zalo: 0982461394',
+        'Free shipping from 150,000 VND • Code HOCSINH15 for 15% off • Zalo: 0982461394',
+        { inline: true, enCls: 'italic text-gold-soft/85 text-[0.92em]' }
+      );
+      document.getElementById('brand-sub').textContent = biText('Nến Ống Tre Thủ Công', 'Handcrafted Bamboo');
+      document.getElementById('cart-btn-text').textContent = biText('Giỏ hàng', 'Cart');
+
+      const navLinks = [
+        { href: '#products', vi: 'Sản phẩm', en: 'Products' },
+        { href: '#scent-quiz', vi: 'Chọn mùi', en: 'Scent Quiz' },
+        { href: '#story', vi: 'Câu chuyện', en: 'Story' },
+        { href: '#qr-section', vi: 'QR Thanh toán', en: 'Payment QR' },
+      ];
+      document.getElementById('desktop-nav').innerHTML =
+        navLinks.map((l) => `<a href="${l.href}" class="hover:text-cinnamon transition-colors text-center">${bi(l.vi, l.en, { enCls: 'text-[10px] italic font-normal text-forest/65 block' })}</a>`).join('') +
+        `<button id="nav-orders-btn" type="button" class="hover:text-cinnamon transition-colors text-center">${bi('Đơn hàng', 'Orders', { enCls: 'text-[10px] italic font-normal text-forest/65 block' })}</button>`;
+      document.getElementById('nav-orders-btn').addEventListener('click', openOrdersModal);
+
+      document.getElementById('mobile-menu').innerHTML =
+        navLinks.map((l) => `<a href="${l.href}" class="m-nav-link block px-3 py-2 rounded-xl hover:bg-cream-warm text-sm font-semibold">${bi(l.vi, l.en, { inline: true, enCls: 'italic font-normal text-cinnamon/80' })}</a>`).join('') +
+        `<button id="m-orders-btn" type="button" class="w-full text-left px-3 py-2 rounded-xl hover:bg-cream-warm text-sm font-semibold">${bi('Lịch sử đơn hàng', 'Order History', { inline: true, enCls: 'italic font-normal text-cinnamon/80' })}</button>`;
+      document.querySelectorAll('.m-nav-link').forEach((a) => a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+      document.getElementById('m-orders-btn').addEventListener('click', () => { document.getElementById('mobile-menu').classList.add('hidden'); openOrdersModal(); });
+
+      // HERO (Balanced 2-line Lora upright bold title)
+      const h1Html = state.lang === 'en'
+        ? `<h1 class="hero-h1 text-forest"><span class="block whitespace-nowrap">Green Tea &amp;</span><span class="block whitespace-nowrap text-cinnamon">Cinnamon Candle</span></h1>`
+        : `<h1 class="hero-h1 text-forest"><span class="block whitespace-nowrap">Nến Trà Xanh</span><span class="block whitespace-nowrap text-cinnamon">Hương Quế</span></h1>` +
+          (state.lang === 'both' ? `<p class="font-playfair italic text-lg sm:text-2xl text-forest-mid/85 mt-1">Green Tea &amp; Cinnamon Candle</p>` : '');
+
+      document.getElementById('hero-content').innerHTML = `
+        <div class="lg:col-span-6 space-y-5">
+          <div>
+            <p class="font-script text-3xl sm:text-4xl text-forest font-bold mb-1">Green Aroma</p>
+            ${h1Html}
+            <div class="mt-3.5 inline-flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2 px-5 py-2 rounded-full text-cream shadow-sm" style="background: linear-gradient(90deg, #1e4526 0%, #2b5e35 50%, #1e4526 100%);">
+              <span class="text-xs sm:text-sm font-semibold">✦ ${state.lang === 'en' ? 'Handcrafted Natural Bamboo Tube' : 'Ống Tre Thủ Công Tự Nhiên'} ✦</span>
+              ${state.lang === 'both' ? `<span class="text-[11px] italic text-gold-soft/90">Handcrafted Bamboo Tube</span>` : ''}
+            </div>
+          </div>
+
+          <div class="text-sm sm:text-base text-forest/85 leading-relaxed max-w-xl">
+            ${bi(
+              'Hòa quyện lá trà xanh Thái Nguyên thanh mát và vỏ quế rừng ấm nồng — rót tay trong ống tre tự nhiên tái sử dụng, giá mềm học sinh chỉ từ 29.000đ.',
+              'Fresh Thai Nguyen green tea leaves blended with warm forest cinnamon — hand-poured into reusable natural bamboo tubes, student-friendly prices from 29,000 VND.',
+              { enCls: 'text-xs sm:text-sm italic text-forest-mid/80 block mt-1.5' }
+            )}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#products" class="px-6 py-3 rounded-full bg-forest hover:bg-forest-mid text-cream font-semibold text-sm shadow-md transition-all text-center">
+              ${bi('Mua ngay Nến Ống Tre →', 'Shop Bamboo Candles', { enCls: 'text-[10.5px] italic font-normal text-gold-soft/90 block' })}
+            </a>
+            <a href="#scent-quiz" class="px-6 py-3 rounded-full bg-white border border-cinnamon/35 text-cinnamon hover:bg-cinnamon hover:text-white font-semibold text-sm transition-all text-center">
+              ${bi('Tư vấn chọn mùi (15s)', 'Scent Quiz (15s)', { enCls: 'text-[10.5px] italic font-normal opacity-80 block' })}
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-4 border-t border-forest/15">
+            <div class="flex items-center gap-2 bg-white/90 px-3 py-2.5 rounded-2xl border border-forest/15 shadow-xs">
+              <span class="text-base shrink-0">🕯️</span>
+              <span class="text-[11.5px] font-semibold text-forest">${bi('100% Sáp tự nhiên', '100% Natural Wax', { enCls: 'text-[10px] italic font-normal text-cinnamon/80 block' })}</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/90 px-3 py-2.5 rounded-2xl border border-forest/15 shadow-xs">
+              <span class="text-base shrink-0">🎋</span>
+              <span class="text-[11.5px] font-semibold text-forest">${bi('Ống tre tái sử dụng', 'Reusable Bamboo', { enCls: 'text-[10px] italic font-normal text-cinnamon/80 block' })}</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/90 px-3 py-2.5 rounded-2xl border border-forest/15 shadow-xs">
+              <span class="text-base shrink-0">🌿</span>
+              <span class="text-[11.5px] font-semibold text-forest">${bi('Tinh dầu nguyên chất', 'Pure Essential Oils', { enCls: 'text-[10px] italic font-normal text-cinnamon/80 block' })}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="w-full max-w-md bg-cream rounded-[2rem] p-4 sm:p-5 shadow-xl botanical-frame relative">
+            <span class="absolute -top-3.5 right-6 z-20 px-4 py-1 rounded-full bg-cinnamon text-cream text-[11px] font-bold shadow-md">
+              ★ ${biText('Bán chạy', 'Best Seller')} • ${state.lang === 'en' ? '45,000 VND' : '45.000đ'}
+            </span>
+            <div class="svg-box rounded-2xl overflow-hidden">${renderProductSVG('bamboo-signature')}</div>
+            <div class="mt-3 flex items-center justify-between gap-2.5 bg-cream-warm rounded-2xl px-4 py-3 border border-forest/15">
+              <div class="min-w-0">
+                <p class="font-lora font-bold text-sm text-forest">${bi('Nến Trà Xanh Hương Quế', 'Green Tea & Cinnamon', { enCls: 'text-[11px] italic font-normal text-forest-mid block' })}</p>
+                <p class="text-[11px] text-cinnamon font-medium">${biText('Ống Tre 200g • Đốt ~45 giờ', '200g • ~45h burn')}</p>
+                <p class="text-xs font-bold text-cinnamon mt-0.5">${fmtPrice(45000)} <span class="text-[10.5px] font-normal text-forest/45 line-through">${state.lang === 'en' ? '60,000 VND' : '60.000đ'}</span></p>
+              </div>
+              <button id="hero-quick-add" type="button" class="px-4 py-2 rounded-full bg-forest hover:bg-cinnamon text-cream text-xs font-semibold transition-colors shrink-0">${bi('+ Thêm', 'Add', { enCls: 'text-[10px] italic font-normal block' })}</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('hero-quick-add').addEventListener('click', () => addToCart(PRODUCTS[0], 1, 1, '', false));
+
+      // CATALOG HEADERS
+      document.getElementById('catalog-header').innerHTML = `
+        <span class="font-script text-2xl sm:text-3xl text-cinnamon font-bold block">${biText('Bộ sưu tập thiên nhiên', 'Natural Collection')}</span>
+        <h2 class="font-lora text-3xl sm:text-4xl font-bold text-forest mt-1">${bi('8 Sản Phẩm Green Aroma', '8 Green Aroma Products')}</h2>
+        <p class="text-xs sm:text-sm text-forest/75 mt-2">${bi('Giá học sinh siêu mềm 29.000đ – 85.000đ • Freeship đơn từ 150.000đ', 'Student-friendly prices 29,000 – 85,000 VND • Free shipping from 150,000 VND')}</p>
+      `;
+      document.getElementById('catalog-search').placeholder = biText('Tìm trà xanh, quế, kéo, đĩa...', 'Search tea, cinnamon, trimmer...');
+      document.getElementById('scent-filter-label').textContent = biText('Nhóm hương:', 'Scent:');
+      document.getElementById('sort-select').innerHTML = `
+        <option value="featured" ${state.sort === 'featured' ? 'selected' : ''}>${biText('Nổi bật', 'Featured')}</option>
+        <option value="price-asc" ${state.sort === 'price-asc' ? 'selected' : ''}>${biText('Giá thấp → cao', 'Price: Low → High')}</option>
+        <option value="price-desc" ${state.sort === 'price-desc' ? 'selected' : ''}>${biText('Giá cao → thấp', 'Price: High → Low')}</option>
+      `;
+
+      // STORY
+      document.getElementById('story-header').innerHTML = `
+        <span class="font-script text-2xl sm:text-3xl text-cinnamon font-bold block">${biText('Di sản Thái Nguyên', 'Thai Nguyen Heritage')}</span>
+        <h2 class="font-lora text-3xl sm:text-4xl font-bold text-forest mt-1">${bi('Quy Trình Thủ Công Green Aroma', 'Our Handcrafted Journey')}</h2>
+      `;
+      const steps = [
+        { num: '01', icon: '🍃', vi: 'Lá trà xanh Thái Nguyên chọn lọc', en: 'Handpicked Thai Nguyen green tea leaves' },
+        { num: '02', icon: '🎋', vi: 'Ống tre tự nhiên phơi sấy & chà nhám', en: 'Naturally dried & sanded bamboo tubes' },
+        { num: '03', icon: '🕯️', vi: 'Đổ sáp đậu nành & tinh dầu nguyên chất', en: 'Hand-poured soy wax & pure essential oils' },
+        { num: '04', icon: '🏫', vi: 'Dự án thủ công xanh — Trường THCS Phúc Thuận', en: 'Green craft project — Phuc Thuan Secondary School' },
+      ];
+      document.getElementById('story-steps').innerHTML = steps.map((st) => `
+        <div class="bg-white rounded-3xl p-5 border border-forest/15 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="w-10 h-10 rounded-xl bg-sage text-forest font-lora font-bold flex items-center justify-center">${st.num}</span>
+            <span class="text-2xl">${st.icon}</span>
+          </div>
+          <p class="font-lora font-bold text-sm sm:text-base text-forest">${bi(st.vi, st.en, { enCls: 'text-xs italic font-normal text-cinnamon/85 block mt-1' })}</p>
+        </div>
+      `).join('');
+
+      // QR HEADERS
+      document.getElementById('qr-section-header').innerHTML = `
+        <span class="font-script text-2xl sm:text-3xl text-cinnamon font-bold block">${biText('Thanh toán tiện lợi', 'Easy Bank Transfer')}</span>
+        <h2 class="font-lora text-2xl sm:text-4xl font-bold text-forest mt-1">${bi('Thẻ Mã QR Thanh Toán', 'Artistic Payment QR Card')}</h2>
+      `;
+      document.getElementById('qr-modal-header').innerHTML = `
+        <span class="font-script text-3xl text-forest font-bold block">Green Aroma</span>
+        <h3 class="font-playfair italic text-lg font-bold text-forest">${bi('Thẻ Mã QR Thanh Toán', 'Payment QR Card', { inline: true })}</h3>
+      `;
+
+      // FOOTER (Exact Required Contact Details)
+      document.getElementById('site-footer').innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-gold/25 items-start">
+            <div class="lg:col-span-4 space-y-3">
+              <span class="font-script font-bold block footer-gold-title leading-tight">Green Aroma</span>
+              <div class="font-playfair italic text-gold-soft text-base sm:text-lg leading-relaxed">
+                ${bi('“Hương trà quê hương – Ấm áp từng khoảnh khắc”', '“Hometown tea fragrance – Warmth in every moment”', { enCls: 'text-sm italic text-gold-soft/80 block mt-1' })}
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-2.5 py-1 rounded-full bg-white/10 border border-gold/45 text-[11px] font-semibold text-gold-soft">HOCSINH15</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/10 border border-gold/45 text-[11px] font-semibold text-gold-soft">GREENAROMA10</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/10 border border-gold/45 text-[11px] font-semibold text-gold-soft">FREESHIP</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="footer-glass rounded-2xl p-5 sm:p-7 space-y-3.5 shadow-xl text-sm">
+                <p class="font-playfair font-semibold text-gold text-lg sm:text-xl">${bi('Đơn vị: Trường THCS Phúc Thuận', 'Unit: Phuc Thuan Secondary School', { enCls: 'text-sm italic font-normal text-gold-soft/85 block' })}</p>
+                <div class="flex items-start gap-2.5">
+                  <span class="shrink-0">📍</span>
+                  <span>${bi('Địa chỉ: Phường Phúc Thuận - Tỉnh Thái Nguyên', 'Address: Phuc Thuan Ward, Thai Nguyen Province', { enCls: 'text-xs italic text-[#faf8f1]/75 block' })}</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span>📞</span>
+                  <a href="tel:0982461394" class="hover:text-gold-soft transition-colors">Hotline / Zalo: <strong>0982461394</strong></a>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span>✉️</span>
+                  <a href="mailto:Lethihau.knn@gmail.com" class="hover:text-gold-soft transition-colors break-all">Gmail: <strong>Lethihau.knn@gmail.com</strong></a>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-3 space-y-3">
+              <h4 class="font-playfair font-semibold text-gold text-lg">${biText('Liên kết nhanh', 'Quick Links')}</h4>
+              <ul class="space-y-2 text-xs sm:text-sm text-[#faf8f1]/85">
+                <li><a href="#products" class="hover:text-gold-soft">${biText('• Bộ sưu tập sản phẩm', '• Product Catalog')}</a></li>
+                <li><a href="#scent-quiz" class="hover:text-gold-soft">${biText('• Tư vấn chọn mùi 15s', '• 15s Scent Quiz')}</a></li>
+                <li><a href="#story" class="hover:text-gold-soft">${biText('• Câu chuyện Thái Nguyên', '• Thai Nguyen Story')}</a></li>
+              </ul>
+              <button id="footer-qr-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold to-gold-soft text-forest font-bold text-xs sm:text-sm shadow hover:opacity-95 transition-opacity">
+                📱 ${biText('Mở Mã QR Thanh Toán', 'Open Payment QR')}
+              </button>
+              <button id="footer-orders-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-white/10 border border-gold/45 text-gold-soft font-semibold text-xs sm:text-sm hover:bg-white/20 transition-colors">
+                🧾 ${biText('Lịch Sử Đơn Hàng', 'Order History')}
+              </button>
+            </div>
+          </div>
+          <p class="pt-7 text-center text-xs text-[#faf8f1]/75">© 2026 Green Aroma — Trường THCS Phúc Thuận | Phuc Thuan Secondary School</p>
+        </div>
+      `;
+      document.getElementById('footer-qr-btn').addEventListener('click', openQRModal);
+      document.getElementById('footer-orders-btn').addEventListener('click', openOrdersModal);
+    }
+
+    // ==================== FILTERS & PRODUCT GRID ====================
+    function renderFilters() {
+      document.getElementById('category-filters').innerHTML = CATS.map((c) => `
+        <button data-cat="${c.id}" type="button" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${state.category === c.id ? 'bg-forest text-cream shadow-xs' : 'bg-cream text-forest/85 hover:bg-cream-warm'}">${bi(c.vi, c.en, { inline: true, enCls: 'italic font-normal opacity-80' })}</button>
+      `).join('');
+      document.getElementById('scent-filters').innerHTML = SCENTS.map((s) => `
+        <button data-scent="${s.id}" type="button" class="scent-btn px-3 py-1 rounded-full text-xs font-medium border transition-all ${state.scent === s.id ? 'bg-cinnamon text-white border-cinnamon' : 'bg-white text-forest/80 border-forest/20 hover:border-cinnamon'}">${bi(s.vi, s.en, { inline: true, enCls: 'italic font-normal opacity-80' })}</button>
+      `).join('');
+      document.querySelectorAll('.cat-btn').forEach((b) => b.addEventListener('click', () => { state.category = b.dataset.cat; renderFilters(); renderProducts(); }));
+      document.querySelectorAll('.scent-btn').forEach((b) => b.addEventListener('click', () => { state.scent = b.dataset.scent; renderFilters(); renderProducts(); }));
+    }
+
+    function renderProducts() {
+      const q = state.search.trim().toLowerCase();
+      let list = PRODUCTS.filter((p) => {
+        const mCat = state.category === 'all' || p.cat === state.category;
+        const mScent = state.scent === 'all' || p.scents.includes(state.scent);
+        const mQ = !q ||
+          p.nameVi.toLowerCase().includes(q) || p.nameEn.toLowerCase().includes(q) ||
+          p.shortVi.toLowerCase().includes(q) || p.shortEn.toLowerCase().includes(q) ||
+          p.descVi.toLowerCase().includes(q) || p.descEn.toLowerCase().includes(q);
+        return mCat && mScent && mQ;
+      });
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-products');
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        empty.innerHTML = `<p class="font-lora font-bold text-lg text-forest mb-2">${bi('Không tìm thấy sản phẩm phù hợp', 'No matching products found')}</p><button id="rst-f-btn" type="button" class="px-5 py-2 rounded-full bg-forest text-cream text-xs font-semibold">${biText('Xem tất cả 8 sản phẩm', 'Show all 8 products')}</button>`;
+        document.getElementById('rst-f-btn').addEventListener('click', () => { state.category = 'all'; state.scent = 'all'; state.search = ''; document.getElementById('catalog-search').value = ''; renderFilters(); renderProducts(); });
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map((p) => `
+        <article class="group bg-white rounded-3xl p-4 border border-forest/15 hover:border-bamboo hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="relative rounded-2xl overflow-hidden mb-3 cursor-pointer view-detail-btn svg-box" data-id="${p.id}">
+              <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-cinnamon text-cream shadow-xs">${biText(p.badgeVi, p.badgeEn)}</span>
+              <div class="w-full h-full group-hover:scale-[1.03] transition-transform duration-300">${renderProductSVG(p.id)}</div>
+            </div>
+            <div class="px-1">
+              <p class="text-[11px] text-forest/65 font-medium mb-1">${p.weight}${p.isCandle ? ` • ${biText(p.burnVi, p.burnEn)}` : ` • ${biText('Phụ kiện', 'Accessory')}`}</p>
+              <h3 class="font-lora text-sm sm:text-base font-bold text-forest cursor-pointer view-detail-btn" data-id="${p.id}">${bi(p.nameVi, p.nameEn, { enCls: 'text-xs italic font-normal text-cinnamon/85 block mt-0.5' })}</h3>
+              <p class="text-[11.5px] text-forest/70 mt-1 line-clamp-1">${biText(p.shortVi, p.shortEn)}</p>
+            </div>
+          </div>
+          <div class="px-1 pt-3 mt-3 border-t border-forest/10">
+            <div class="text-sm font-bold text-cinnamon mb-2.5">${fmtPrice(p.price)} ${p.orig ? `<span class="text-[10.5px] font-normal text-forest/45 line-through">${state.lang === 'en' ? p.orig.toLocaleString('en-US') + ' VND' : p.orig.toLocaleString('vi-VN') + 'đ'}</span>` : ''}</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button data-id="${p.id}" type="button" class="view-detail-btn py-2 px-2 rounded-full border border-forest/20 text-[11.5px] font-semibold hover:border-forest-mid">${biText('Chi tiết', 'Details')}</button>
+              <button data-id="${p.id}" type="button" class="quick-add-btn py-2 px-2 rounded-full bg-forest text-cream text-[11.5px] font-semibold hover:bg-cinnamon transition-colors">+ ${biText('Thêm', 'Add')}</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.view-detail-btn').forEach((el) => el.addEventListener('click', () => openProductModal(el.dataset.id)));
+      document.querySelectorAll('.quick-add-btn').forEach((b) => b.addEventListener('click', () => {
+        const prod = PRODUCTS.find((x) => x.id === b.dataset.id);
+        if (prod) addToCart(prod, prod.isCandle ? 1 : 0, 1, '', false);
+      }));
+    }
+
+    // ==================== QUICK-VIEW MODAL (CANDLES vs ACCESSORIES) ====================
+    function openProductModal(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      const isAcc = !p.isCandle;
+      const sizes = p.isCandle
+        ? [
+            { labelVi: 'Nhỏ 120g', labelEn: 'Mini 120g', diff: -10000 },
+            { labelVi: 'Vừa 200g', labelEn: 'Std 200g', diff: 0 },
+            { labelVi: 'Lớn 350g', labelEn: 'Large 350g', diff: 20000 },
+          ]
+        : [{ labelVi: 'Tiêu chuẩn', labelEn: 'Standard', diff: 0 }];
+
+      let sIdx = p.isCandle ? 1 : 0;
+      let qty = 1;
+      let wantEng = false;
+      let engText = '';
+      const modal = document.getElementById('product-modal');
+      const content = document.getElementById('product-modal-content');
+
+      const draw = () => {
+        const unit = Math.max(19000, p.price + sizes[sIdx].diff + (wantEng ? 5000 : 0));
+        content.innerHTML = `
+          <div class="grid md:grid-cols-12 gap-6 items-start">
+            <div class="md:col-span-5 space-y-3">
+              <div id="modal-svg-slot" class="svg-box rounded-2xl overflow-hidden border-2 border-bamboo/45 shadow-xs">${renderProductSVG(p.id, wantEng ? engText : '')}</div>
+              ${isAcc ? `
+                <div class="p-3.5 rounded-2xl bg-white border border-forest/15 text-xs space-y-2">
+                  <p class="font-bold text-forest uppercase text-[10.5px] tracking-wider">${biText('Thông số phụ kiện', 'Accessory Specs')}</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-lg bg-sage text-forest font-semibold">${biText('Chất liệu', 'Material')}: ${biText(p.specs.matVi, p.specs.matEn)}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-cream-warm text-forest font-semibold">${biText('Kích thước', 'Size')}: ${biText(p.specs.sizeVi, p.specs.sizeEn)}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-cream-warm text-cinnamon font-semibold">${biText('Trọng lượng', 'Weight')}: ${biText(p.specs.weightVi, p.specs.weightEn)}</span>
+                  </div>
+                </div>
+              ` : `
+                <div class="p-3.5 rounded-2xl bg-white border border-forest/15 text-xs space-y-2">
+                  <div>
+                    <div class="flex justify-between mb-1"><strong>${biText('Độ tỏa hương', 'Scent Throw')}</strong><span>${p.throwLevel}/5</span></div>
+                    <div class="h-2 bg-cream-warm rounded-full overflow-hidden"><div class="h-full bg-forest-mid rounded-full" style="width:${p.throwLevel * 20}%"></div></div>
+                  </div>
+                  <p><strong>⏱ ${biText('Thời gian đốt', 'Burn Time')}:</strong> ${biText(p.burnVi, p.burnEn)}</p>
+                </div>
+              `}
+            </div>
+            <div class="md:col-span-7 space-y-3.5">
+              <h3 class="font-lora text-2xl font-bold text-forest pr-6">${bi(p.nameVi, p.nameEn, { enCls: 'text-sm italic font-normal text-cinnamon block mt-0.5' })}</h3>
+              <p class="text-lg font-bold text-cinnamon">${fmtPrice(unit)}</p>
+              <div class="text-xs sm:text-sm text-forest/85">${bi(p.descVi, p.descEn, { enCls: 'text-xs italic text-forest-mid/80 block mt-1' })}</div>
+              <div class="p-3.5 rounded-2xl bg-white border border-forest/15 text-xs space-y-1">
+                <p class="font-bold text-forest uppercase text-[10.5px]">${isAcc ? biText('Đặc điểm nổi bật', 'Key Highlights') : biText('3 Tầng hương', '3-Layer Scent Pyramid')}</p>
+                <p><strong>${isAcc ? '•' : biText('Hương đầu', 'Top') + ':'}</strong> ${biText(p.notes.topVi, p.notes.topEn)}</p>
+                <p><strong>${isAcc ? '•' : biText('Hương giữa', 'Heart') + ':'}</strong> ${biText(p.notes.midVi, p.notes.midEn)}</p>
+                <p><strong>${isAcc ? '•' : biText('Hương cuối', 'Base') + ':'}</strong> ${biText(p.notes.baseVi, p.notes.baseEn)}</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold mb-1.5">${biText('Chọn kích thước:', 'Select Size:')}</p>
+                <div class="grid grid-cols-${sizes.length} gap-2">
+                  ${sizes.map((sz, i) => `
+                    <button data-i="${i}" type="button" class="m-sz p-2 rounded-xl border text-xs ${i === sIdx ? 'border-forest bg-sage font-bold' : 'bg-white border-forest/15'}">
+                      <span class="block">${biText(sz.labelVi, sz.labelEn)}</span>
+                      <span class="text-[10.5px] text-cinnamon">${sz.diff === 0 ? '±0' : (sz.diff > 0 ? '+' : '') + sz.diff.toLocaleString('vi-VN') + 'đ'}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              ${isAcc ? `
+                <div class="p-3 rounded-2xl bg-sage/65 border border-forest/15 text-xs text-forest/80">
+                  ℹ️ ${biText('Phụ kiện không áp dụng khắc tên trực tiếp. Bạn có thể ghi chú gói quà khi thanh toán!', 'Custom engraving is not available on accessories. You can add a gift note at checkout!')}
+                </div>
+              ` : `
+                <div class="p-3 rounded-2xl bg-cream-warm border border-bamboo/45 space-y-2">
+                  <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold">
+                    <input id="eng-chk" type="checkbox" ${wantEng ? 'checked' : ''} class="accent-cinnamon w-4 h-4"/>
+                    <span>✍️ ${biText('Khắc tên lên ống tre (+5.000đ)', 'Custom bamboo engraving (+5,000 VND)')}</span>
+                  </label>
+                  ${wantEng ? `<input id="eng-inp" type="text" maxlength="20" value="${engText}" placeholder="${biText('Nhập tên khắc...', 'Type name to preview...')}" class="w-full px-3 py-1.5 text-xs bg-white border border-forest/20 rounded-xl"/>` : ''}
+                </div>
+              `}
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <div class="flex items-center bg-white border border-forest/20 rounded-full px-2 py-1">
+                  <button id="m-minus" type="button" class="w-7 h-7 rounded-full hover:bg-cream-warm font-bold">−</button>
+                  <span class="w-7 text-center text-sm font-bold">${qty}</span>
+                  <button id="m-plus" type="button" class="w-7 h-7 rounded-full hover:bg-cream-warm font-bold">+</button>
+                </div>
+                <button id="m-add" type="button" class="flex-1 py-2.5 px-5 rounded-full bg-forest hover:bg-cinnamon text-cream text-xs sm:text-sm font-semibold">${biText('Thêm vào giỏ', 'Add to Cart')} — ${fmtPriceRaw(unit * qty)}</button>
+              </div>
+            </div>
+          </div>
+        `;
+        content.querySelectorAll('.m-sz').forEach((b) => b.addEventListener('click', () => { sIdx = Number(b.dataset.i); draw(); }));
+        const chk = document.getElementById('eng-chk');
+        if (chk) chk.addEventListener('change', (e) => { wantEng = e.target.checked; draw(); });
+        const inp = document.getElementById('eng-inp');
+        if (inp) inp.addEventListener('input', (e) => {
+          engText = e.target.value;
+          document.getElementById('modal-svg-slot').innerHTML = renderProductSVG(p.id, engText);
+        });
+        document.getElementById('m-minus').addEventListener('click', () => { if (qty > 1) { qty--; draw(); } });
+        document.getElementById('m-plus').addEventListener('click', () => { qty++; draw(); });
+        document.getElementById('m-add').addEventListener('click', () => {
+          addToCart(p, sIdx, qty, wantEng ? engText.trim() : '', wantEng);
+          closeProductModal();
+        });
+      };
+      draw();
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+      document.getElementById('product-modal').classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // ==================== 3-STEP SCENT QUIZ ====================
+    function renderQuiz() {
+      document.getElementById('quiz-header').innerHTML = `
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sage text-forest text-[11px] font-bold mb-2">${biText('Tư vấn chọn mùi thông minh', 'Smart Scent Finder')}</span>
+        <h2 class="font-lora text-2xl sm:text-4xl font-bold text-forest">${bi('Tìm Hũ Nến Hợp Gu (15 Giây)', 'Find Your Candle in 15s')}</h2>
+      `;
+      const s = state.quizStep;
+      const cls = (n) => n === s ? 'px-3 py-1 rounded-full bg-forest text-cream' : n < s ? 'px-3 py-1 rounded-full bg-sage text-forest' : 'px-3 py-1 rounded-full bg-cream-warm text-forest/60';
+      document.getElementById('quiz-dots').innerHTML = `
+        <span class="${cls(1)}">${biText('1. Không gian', '1. Space')}</span>
+        <span class="w-5 h-0.5 bg-forest/20"></span>
+        <span class="${cls(2)}">${biText('2. Cảm xúc', '2. Mood')}</span>
+        <span class="w-5 h-0.5 bg-forest/20"></span>
+        <span class="${cls(3)}">${biText('3. Ngân sách', '3. Budget')}</span>
+      `;
+      const body = document.getElementById('quiz-body');
+      if (s === 1) {
+        const opts = [
+          { v: 'bedroom', ic: '🛏️', vi: 'Phòng ngủ', en: 'Bedroom' },
+          { v: 'study', ic: '📚', vi: 'Bàn học', en: 'Study Desk' },
+          { v: 'living', ic: '🛋️', vi: 'Phòng khách', en: 'Living Room' },
+          { v: 'gift', ic: '🎁', vi: 'Làm quà tặng', en: 'Gift' },
+        ];
+        body.innerHTML = `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">${opts.map((o) => `<button data-v="${o.v}" type="button" class="q-b p-4 rounded-2xl bg-white border border-forest/15 hover:border-forest-mid text-center"><span class="text-2xl block mb-1">${o.ic}</span><span class="font-semibold text-sm">${bi(o.vi, o.en, { enCls: 'text-xs italic font-normal text-cinnamon block' })}</span></button>`).join('')}</div>`;
+        body.querySelectorAll('.q-b').forEach((b) => b.addEventListener('click', () => { state.quiz.space = b.dataset.v; state.quizStep = 2; renderQuiz(); }));
+      } else if (s === 2) {
+        const opts = [
+          { v: 'fresh', ic: '🍃', vi: 'Tỉnh táo & Thanh mát', en: 'Fresh & Alert' },
+          { v: 'warm', ic: '🔥', vi: 'Ấm áp & Thư giãn', en: 'Warm & Cozy' },
+          { v: 'calm', ic: '🌙', vi: 'Ngủ ngon & Dịu nhẹ', en: 'Calm & Sleep' },
+        ];
+        body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${opts.map((o) => `<button data-v="${o.v}" type="button" class="q-b p-4 rounded-2xl bg-white border border-forest/15 hover:border-cinnamon text-center"><span class="text-2xl block mb-1">${o.ic}</span><span class="font-semibold text-sm">${bi(o.vi, o.en, { enCls: 'text-xs italic font-normal text-cinnamon block' })}</span></button>`).join('')}</div><div class="text-center mt-4"><button id="qb" type="button" class="text-xs underline text-forest/70">${biText('← Quay lại', '← Back')}</button></div>`;
+        body.querySelectorAll('.q-b').forEach((b) => b.addEventListener('click', () => { state.quiz.mood = b.dataset.v; state.quizStep = 3; renderQuiz(); }));
+        document.getElementById('qb').addEventListener('click', () => { state.quizStep = 1; renderQuiz(); });
+      } else if (s === 3) {
+        const opts = [
+          { v: 'mid', ic: '💚', vi: '39.000đ – 48.000đ', en: '39k – 48k VND' },
+          { v: 'gift', ic: '🎀', vi: 'Combo Quà tặng', en: 'Gift Set' },
+        ];
+        body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">${opts.map((o) => `<button data-v="${o.v}" type="button" class="q-b p-4 rounded-2xl bg-white border border-forest/15 hover:border-cinnamon text-center"><span class="text-2xl block mb-1">${o.ic}</span><span class="font-semibold text-sm">${bi(o.vi, o.en, { enCls: 'text-xs italic font-normal text-cinnamon block' })}</span></button>`).join('')}</div><div class="text-center mt-4"><button id="qb" type="button" class="text-xs underline text-forest/70">${biText('← Quay lại', '← Back')}</button></div>`;
+        body.querySelectorAll('.q-b').forEach((b) => b.addEventListener('click', () => { state.quiz.budget = b.dataset.v; state.quizStep = 4; renderQuiz(); }));
+        document.getElementById('qb').addEventListener('click', () => { state.quizStep = 2; renderQuiz(); });
+      } else {
+        const best = PRODUCTS.filter((p) => p.isCandle).map((p) => {
+          let sc = 0;
+          if (p.quiz.spaces.includes(state.quiz.space)) sc += 2;
+          if (p.quiz.moods.includes(state.quiz.mood)) sc += 3;
+          if (p.quiz.budget === state.quiz.budget) sc += 2;
+          return { p, sc };
+        }).sort((a, b) => b.sc - a.sc)[0].p;
+        body.innerHTML = `
+          <div class="bg-white rounded-3xl p-5 border-2 border-bamboo/45 grid md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-4 svg-box rounded-2xl overflow-hidden">${renderProductSVG(best.id)}</div>
+            <div class="md:col-span-8 space-y-2">
+              <span class="inline-block px-3 py-0.5 rounded-full bg-forest text-cream text-[11px] font-bold">✨ ${biText('Gợi ý hợp gu nhất', 'Best Match for You')}</span>
+              <h3 class="font-lora text-xl font-bold text-forest">${bi(best.nameVi, best.nameEn, { enCls: 'text-xs italic font-normal text-cinnamon block' })}</h3>
+              <p class="text-xs sm:text-sm text-forest/80">${biText(best.descVi, best.descEn)}</p>
+              <p class="text-base font-bold text-cinnamon">${fmtPrice(best.price)}</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button id="q-add" type="button" class="px-5 py-2 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-cinnamon">+ ${biText('Thêm vào giỏ', 'Add to Cart')}</button>
+                <button id="q-rst" type="button" class="px-4 py-2 rounded-full border border-forest/20 text-xs font-semibold">${biText('Chọn lại', 'Retake')}</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('q-add').addEventListener('click', () => addToCart(best, 1, 1, '', false));
+        document.getElementById('q-rst').addEventListener('click', () => { state.quizStep = 1; renderQuiz(); });
+      }
+    }
+
+    // ==================== CUSTOMIZABLE PAYMENT QR CARD ====================
+    function buildQRHTML() {
+      const { imageData, bankName, accountNumber, accountHolder } = state.qrConfig;
+      const gQrBg = nextSvgId('qrbg');
+      const placeholder = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="w-44 h-44 mx-auto rounded-2xl border-2 border-dashed border-gold bg-white p-2"><defs><linearGradient id="${gQrBg}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#faf8f1"/><stop offset="100%" stop-color="#e7efe0"/></linearGradient></defs><rect width="200" height="200" rx="14" fill="url(#${gQrBg})"/><rect x="14" y="14" width="38" height="38" rx="7" fill="#1e4526"/><rect x="21" y="21" width="24" height="24" rx="4" fill="#faf8f1"/><rect x="26" y="26" width="14" height="14" rx="2" fill="#c89c4d"/><rect x="148" y="14" width="38" height="38" rx="7" fill="#1e4526"/><rect x="155" y="21" width="24" height="24" rx="4" fill="#faf8f1"/><rect x="160" y="26" width="14" height="14" rx="2" fill="#c89c4d"/><rect x="14" y="148" width="38" height="38" rx="7" fill="#1e4526"/><rect x="21" y="155" width="24" height="24" rx="4" fill="#faf8f1"/><rect x="26" y="160" width="14" height="14" rx="2" fill="#c89c4d"/><path d="M100 54 C107 65 107 75 100 80 C93 75 93 65 100 54 Z" fill="#f4a929"/><rect x="82" y="84" width="36" height="44" rx="7" fill="#c89c4d"/><ellipse cx="100" cy="84" rx="18" ry="4.5" fill="#faf4e4"/><text x="100" y="152" text-anchor="middle" font-size="9" fill="#1e4526" font-weight="700">BANK QR</text><text x="100" y="170" text-anchor="middle" font-family="Dancing Script, cursive" font-size="14" fill="#9b4f21" font-weight="700">Green Aroma</text></svg>`;
+      return `
+        <div class="qr-gold-frame rounded-3xl bg-gradient-to-br from-[#faf8f1] to-[#e7efe0]/75 p-5 sm:p-6 space-y-3.5 text-center">
+          ${imageData ? `<img src="${imageData}" alt="QR" class="w-48 h-48 mx-auto rounded-2xl object-contain bg-white border border-forest/20 p-1.5 shadow-xs"/>` : placeholder}
+          <div class="bg-white/95 rounded-2xl p-3.5 border border-forest/15 text-xs text-left space-y-1">
+            <p><strong>${biText('Ngân hàng', 'Bank')}:</strong> ${bankName || '—'}</p>
+            <p><strong>${biText('Số tài khoản', 'Account No.')}:</strong> <span class="font-bold text-forest">${accountNumber || biText('Chưa cập nhật', 'Not set')}</span></p>
+            <p><strong>${biText('Chủ tài khoản', 'Account Holder')}:</strong> ${accountHolder || '—'}</p>
+            <p><strong>${biText('Nội dung CK', 'Memo')}:</strong> <span class="font-bold text-cinnamon">${state.pendingOrderCode}</span></p>
+            <p><strong>Zalo:</strong> 0982461394</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <label class="cursor-pointer px-3.5 py-2 rounded-full bg-forest hover:bg-cinnamon text-cream text-xs font-semibold">
+              📤 ${biText('Tải ảnh mã QR thật', 'Upload Real QR Image')}
+              <input type="file" accept="image/*" class="hidden qr-file-inp"/>
+            </label>
+            <button type="button" class="qr-copy-acc px-3.5 py-2 rounded-full bg-white border border-forest/20 text-xs font-semibold">${biText('Sao chép STK', 'Copy Account #')}</button>
+            ${imageData ? `<button type="button" class="qr-rst px-3 py-2 rounded-full bg-red-50 text-red-700 text-xs font-semibold">${biText('Xóa ảnh', 'Reset')}</button>` : ''}
+          </div>
+          <details class="text-left bg-white/85 rounded-2xl border border-forest/15 p-3">
+            <summary class="text-xs font-semibold text-forest cursor-pointer">✏️ ${biText('Chỉnh sửa thông tin chuyển khoản', 'Edit Bank Details')}</summary>
+            <div class="space-y-2 mt-2 text-xs">
+              <input type="text" class="qr-bn w-full px-3 py-1.5 rounded-xl border border-forest/20 bg-cream" placeholder="${biText('Ngân hàng', 'Bank')}" value="${bankName || ''}"/>
+              <input type="text" class="qr-an w-full px-3 py-1.5 rounded-xl border border-forest/20 bg-cream" placeholder="${biText('Số tài khoản', 'Account No.')}" value="${accountNumber || ''}"/>
+              <input type="text" class="qr-ah w-full px-3 py-1.5 rounded-xl border border-forest/20 bg-cream" placeholder="${biText('Chủ tài khoản', 'Account Holder')}" value="${accountHolder || ''}"/>
+              <button type="button" class="qr-sv w-full py-2 rounded-xl bg-forest text-cream font-semibold">${biText('Lưu thông tin', 'Save Details')}</button>
+            </div>
+          </details>
+        </div>
+      `;
+    }
+
+    function refreshQR() {
+      ['qr-section-slot', 'qr-modal-slot', 'checkout-qr-slot'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = buildQRHTML();
+        el.querySelector('.qr-file-inp').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (ev) => { state.qrConfig.imageData = ev.target.result; safeSet('ga_qr', state.qrConfig); refreshQR(); showToast(biText('Đã lưu ảnh mã QR!', 'QR image saved!')); };
+          r.readAsDataURL(f);
+        });
+        const rst = el.querySelector('.qr-rst');
+        if (rst) rst.addEventListener('click', () => { state.qrConfig.imageData = null; safeSet('ga_qr', state.qrConfig); refreshQR(); showToast(biText('Đã xóa ảnh QR.', 'QR reset.')); });
+        el.querySelector('.qr-copy-acc').addEventListener('click', () => {
+          if (!state.qrConfig.accountNumber) { showToast(biText('Chưa có số tài khoản.', 'No account number set.'), 'error'); return; }
+          copySafe(state.qrConfig.accountNumber, 'Đã sao chép STK!', 'Account number copied!');
+        });
+        el.querySelector('.qr-sv').addEventListener('click', () => {
+          state.qrConfig.bankName = el.querySelector('.qr-bn').value.trim();
+          state.qrConfig.accountNumber = el.querySelector('.qr-an').value.trim();
+          state.qrConfig.accountHolder = el.querySelector('.qr-ah').value.trim();
+          safeSet('ga_qr', state.qrConfig);
+          refreshQR();
+          showToast(biText('Đã lưu thông tin ngân hàng!', 'Bank details saved!'));
+        });
+      });
+    }
+
+    // ==================== CART, PROMO CODES, CHECKOUT & ORDER HISTORY ====================
+    function addToCart(p, sIdx = 1, qty = 1, engNote = '', hasEng = false) {
+      const diff = p.isCandle ? (sIdx === 0 ? -10000 : sIdx === 2 ? 20000 : 0) : 0;
+      const label = p.isCandle ? (sIdx === 0 ? '120g' : sIdx === 2 ? '350g' : '200g') : biText('Tiêu chuẩn', 'Standard');
+      const unitPrice = Math.max(19000, p.price + diff + (hasEng ? 5000 : 0));
+      const key = `${p.id}__${label}__${hasEng ? engNote : ''}`;
+      const ex = state.cart.find((i) => i.key === key);
+      if (ex) ex.qty += qty;
+      else state.cart.push({ key, id: p.id, size: label, eng: hasEng ? engNote : '', unitPrice, qty });
+      safeSet('ga_cart', state.cart);
+      renderCart();
+      showToast(biText(`Đã thêm "${p.nameVi}"`, `Added "${p.nameEn}"`));
+    }
+
+    function calcTotals() {
+      const sub = state.cart.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      let disc = 0;
+      if (state.promoCode === 'HOCSINH15') disc = Math.round(sub * 0.15);
+      else if (state.promoCode === 'GREENAROMA10') disc = Math.round(sub * 0.1);
+      const ship = (sub >= 150000 || state.promoCode === 'FREESHIP' || sub === 0) ? 0 : 15000;
+      return { sub, disc, ship, total: Math.max(0, sub - disc + ship) };
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-badge').textContent = count;
+      document.getElementById('cart-drawer-header').innerHTML = `
+        <div>
+          <h3 class="font-lora text-lg font-bold text-forest">${bi('Giỏ hàng Green Aroma', 'Your Cart', { enCls: 'text-xs italic font-normal text-cinnamon block' })}</h3>
+          <p class="text-[11px] text-forest/65">${count} ${biText('sản phẩm', 'items')}</p>
+        </div>
+        <button id="close-cart-btn" type="button" class="w-8 h-8 rounded-full hover:bg-cream-warm flex items-center justify-center">✕</button>
+      `;
+      document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+
+      const { sub, disc, ship, total } = calcTotals();
+      document.getElementById('shipping-progress-bar').style.width = `${Math.min(100, (sub / 150000) * 100)}%`;
+      document.getElementById('shipping-progress-text').innerHTML = (sub >= 150000 || state.promoCode === 'FREESHIP')
+        ? biText('🎉 Đã đủ điều kiện <strong>Miễn phí vận chuyển</strong>!', '🎉 You unlocked <strong>Free Shipping</strong>!')
+        : biText(`Mua thêm <strong>${(150000 - sub).toLocaleString('vi-VN')}đ</strong> để Freeship.`, `Add <strong>${(150000 - sub).toLocaleString('en-US')} VND</strong> for free shipping.`);
+
+      const itemsEl = document.getElementById('cart-items-container');
+      const footerEl = document.getElementById('cart-footer');
+      if (!state.cart.length) {
+        itemsEl.innerHTML = `<div class="text-center py-12"><p class="font-lora font-bold text-forest">${biText('Giỏ hàng đang trống', 'Your cart is empty')}</p><button id="c-shop" type="button" class="mt-4 px-5 py-2 rounded-full bg-forest text-cream text-xs font-semibold">${biText('Xem sản phẩm', 'Browse Products')}</button></div>`;
+        footerEl.classList.add('hidden');
+        document.getElementById('c-shop').addEventListener('click', () => { closeCart(); document.getElementById('products').scrollIntoView({ behavior: 'smooth' }); });
+        return;
+      }
+      footerEl.classList.remove('hidden');
+      itemsEl.innerHTML = state.cart.map((i) => {
+        const p = PRODUCTS.find((x) => x.id === i.id);
+        return `
+          <div class="flex gap-3 bg-white p-3 rounded-2xl border border-forest/15">
+            <div class="svg-thumb border border-forest/10">${p ? renderProductSVG(p.id) : ''}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between gap-2">
+                <p class="font-lora text-xs font-bold text-forest truncate">${p ? biText(p.nameVi, p.nameEn) : i.id}</p>
+                <button data-k="${i.key}" type="button" class="rm-c text-xs text-forest/50 hover:text-red-600">✕</button>
+              </div>
+              <p class="text-[11px] text-forest/65">${i.size}${i.eng ? ` • ✍️ "${i.eng}"` : ''}</p>
+              <div class="flex items-center justify-between mt-1.5">
+                <div class="flex items-center border border-forest/20 rounded-full bg-cream">
+                  <button data-k="${i.key}" data-d="-1" type="button" class="cq w-6 h-6 text-xs font-bold">−</button>
+                  <span class="w-5 text-center text-xs font-bold">${i.qty}</span>
+                  <button data-k="${i.key}" data-d="1" type="button" class="cq w-6 h-6 text-xs font-bold">+</button>
+                </div>
+                <span class="text-xs font-bold text-cinnamon">${fmtPrice(i.unitPrice * i.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      itemsEl.querySelectorAll('.cq').forEach((b) => b.addEventListener('click', () => {
+        const it = state.cart.find((x) => x.key === b.dataset.k);
+        if (!it) return;
+        it.qty += Number(b.dataset.d);
+        if (it.qty <= 0) state.cart = state.cart.filter((x) => x.key !== b.dataset.k);
+        safeSet('ga_cart', state.cart);
+        renderCart();
+      }));
+      itemsEl.querySelectorAll('.rm-c').forEach((b) => b.addEventListener('click', () => {
+        state.cart = state.cart.filter((x) => x.key !== b.dataset.k);
+        safeSet('ga_cart', state.cart);
+        renderCart();
+      }));
+
+      footerEl.innerHTML = `
+        <div class="flex gap-2">
+          <input id="promo-inp" type="text" value="${state.promoCode || ''}" placeholder="${biText('Mã giảm giá (HOCSINH15)...', 'Promo code (HOCSINH15)...')}" class="flex-1 px-3 py-2 text-xs bg-cream border border-forest/20 rounded-xl uppercase"/>
+          <button id="promo-btn" type="button" class="px-3.5 py-2 rounded-xl bg-forest text-cream text-xs font-semibold">${biText('Áp dụng', 'Apply')}</button>
+        </div>
+        <div class="space-y-1 text-xs border-t border-forest/10 pt-2.5">
+          <div class="flex justify-between"><span>${biText('Tạm tính', 'Subtotal')}</span><span>${fmtPriceRaw(sub)}</span></div>
+          ${disc > 0 ? `<div class="flex justify-between text-forest-mid font-semibold"><span>${biText('Giảm giá', 'Discount')} (${state.promoCode})</span><span>-${fmtPriceRaw(disc)}</span></div>` : ''}
+          <div class="flex justify-between"><span>${biText('Phí ship', 'Shipping')}</span><span>${ship === 0 ? biText('Miễn phí', 'Free') : fmtPriceRaw(ship)}</span></div>
+          <div class="flex justify-between text-sm font-bold text-forest pt-1.5 border-t border-forest/10"><span>${biText('Tổng cộng', 'Total')}</span><span class="text-cinnamon">${fmtPriceRaw(total)}</span></div>
+        </div>
+        <button id="go-ck" type="button" class="w-full py-3 rounded-full bg-forest hover:bg-cinnamon text-cream text-sm font-semibold">${biText('Tiến hành đặt hàng', 'Proceed to Checkout')}</button>
+      `;
+      document.getElementById('promo-btn').addEventListener('click', () => {
+        const c = document.getElementById('promo-inp').value.trim().toUpperCase();
+        if (['HOCSINH15', 'GREENAROMA10', 'FREESHIP'].includes(c)) {
+          state.promoCode = c;
+          showToast(biText(`Đã áp dụng mã ${c}!`, `Applied code ${c}!`));
+        } else {
+          state.promoCode = null;
+          showToast(biText('Mã không hợp lệ.', 'Invalid promo code.'), 'error');
+        }
+        renderCart();
+      });
+      document.getElementById('go-ck').addEventListener('click', openCheckout);
+    }
+
+    function openCart() { document.getElementById('cart-overlay').classList.remove('hidden'); document.getElementById('cart-drawer').classList.remove('translate-x-full'); document.body.style.overflow = 'hidden'; }
+    function closeCart() { document.getElementById('cart-overlay').classList.add('hidden'); document.getElementById('cart-drawer').classList.add('translate-x-full'); document.body.style.overflow = ''; }
+    function openQRModal() { refreshQR(); document.getElementById('qr-modal').classList.remove('hidden'); document.getElementById('qr-modal').classList.add('flex'); document.body.style.overflow = 'hidden'; }
+    function closeQRModal() { document.getElementById('qr-modal').classList.add('hidden'); document.getElementById('qr-modal').classList.remove('flex'); document.body.style.overflow = ''; }
+
+    function orderSummaryStr(o) {
+      const items = o.items.map((i) => {
+        const p = PRODUCTS.find((x) => x.id === i.id);
+        return `- ${p ? p.nameVi : i.id} (${i.size}) x${i.qty}${i.eng ? ` [Khắc: ${i.eng}]` : ''}`;
+      }).join('\n');
+      return `Green Aroma ${o.code}\nKhách hàng / Name: ${o.name} | ${o.phone}\nĐịa chỉ / Address: ${o.address}\nThanh toán / Payment: ${o.payment}\nTổng / Total: ${o.total.toLocaleString('vi-VN')}đ\n${items}`;
+    }
+
+    function openCheckout() {
+      if (!state.cart.length) return;
+      closeCart();
+      state.pendingOrderCode = `#GA-2026${Math.floor(1000 + Math.random() * 9000)}`;
+      const { total } = calcTotals();
+      const body = document.getElementById('checkout-body');
+      body.innerHTML = `
+        <h3 class="font-lora text-2xl font-bold text-forest mb-1">${bi('Thanh toán đơn hàng', 'Checkout Order', { inline: true, enCls: 'text-base italic font-normal text-cinnamon' })}</h3>
+        <p class="text-xs text-forest/70 mb-5">Zalo: 0982461394 • Gmail: Lethihau.knn@gmail.com</p>
+        <form id="ck-form" class="space-y-3.5 text-sm">
+          <input id="ck-n" required type="text" placeholder="${biText('Họ và tên người nhận *', 'Recipient Name *')}" class="w-full px-4 py-2.5 bg-white border border-forest/20 rounded-xl"/>
+          <input id="ck-p" required type="tel" placeholder="${biText('Số điện thoại *', 'Phone Number *')}" class="w-full px-4 py-2.5 bg-white border border-forest/20 rounded-xl"/>
+          <input id="ck-a" required type="text" placeholder="${biText('Địa chỉ giao hàng *', 'Delivery Address *')}" class="w-full px-4 py-2.5 bg-white border border-forest/20 rounded-xl"/>
+          <textarea id="ck-note" rows="2" placeholder="${biText('Ghi chú (tùy chọn)', 'Note (optional)')}" class="w-full px-4 py-2.5 bg-white border border-forest/20 rounded-xl"></textarea>
+          <div class="space-y-2">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-forest/15 cursor-pointer"><input type="radio" name="pay" value="COD" checked class="accent-forest"/><span>💵 ${biText('Thanh toán khi nhận hàng (COD)', 'Cash on Delivery (COD)')}</span></label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-white border border-forest/15 cursor-pointer"><input type="radio" name="pay" value="QR" class="accent-forest"/><span>📱 ${biText('Chuyển khoản QR', 'Bank QR Transfer')}</span></label>
+            <div id="checkout-qr-slot" class="hidden pt-1"></div>
+          </div>
+          <p class="text-base font-bold text-forest pt-2 flex justify-between"><span>${biText('Tổng thanh toán', 'Total Due')}:</span><span class="text-cinnamon">${fmtPriceRaw(total)}</span></p>
+          <button type="submit" class="w-full py-3 rounded-full bg-cinnamon hover:bg-forest text-white font-semibold">${biText('Xác nhận đặt hàng', 'Confirm Order')}</button>
+        </form>
+      `;
+      refreshQR();
+      body.querySelectorAll('input[name="pay"]').forEach((r) => r.addEventListener('change', (e) => {
+        document.getElementById('checkout-qr-slot').classList.toggle('hidden', e.target.value !== 'QR');
+      }));
+      document.getElementById('ck-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('ck-n').value.trim();
+        const phone = document.getElementById('ck-p').value.trim();
+        const address = document.getElementById('ck-a').value.trim();
+        const payment = body.querySelector('input[name="pay"]:checked').value;
+        const now = new Date();
+        const date = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+        const order = { code: state.pendingOrderCode, date, name, phone, address, payment, total, items: [...state.cart] };
+        state.orders.unshift(order);
+        safeSet('ga_orders', state.orders);
+        state.cart = [];
+        state.promoCode = null;
+        safeSet('ga_cart', []);
+        renderCart();
+        body.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-full bg-sage text-forest text-2xl font-bold flex items-center justify-center">✓</div>
+            <h3 class="font-lora text-2xl font-bold text-forest">${bi('Đặt hàng thành công!', 'Order Placed!')}</h3>
+            <p class="font-lora text-xl font-bold text-cinnamon">${order.code}</p>
+            <div class="flex flex-wrap justify-center gap-2.5">
+              <button id="cp-zalo" type="button" class="px-5 py-2.5 rounded-full bg-cinnamon text-white text-xs sm:text-sm font-semibold">📋 ${biText('Sao chép đơn hàng gửi Zalo 0982461394', 'Copy Order for Zalo 0982461394')}</button>
+              <button id="ck-done" type="button" class="px-5 py-2.5 rounded-full bg-forest text-cream text-xs sm:text-sm font-semibold">${biText('Hoàn tất', 'Done')}</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('cp-zalo').addEventListener('click', () => copySafe(orderSummaryStr(order), 'Đã sao chép đơn gửi Zalo!', 'Order copied for Zalo!'));
+        document.getElementById('ck-done').addEventListener('click', closeCheckout);
+      });
+      const m = document.getElementById('checkout-modal');
+      m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden';
+    }
+    function closeCheckout() { document.getElementById('checkout-modal').classList.add('hidden'); document.getElementById('checkout-modal').classList.remove('flex'); document.body.style.overflow = ''; }
+
+    function openOrdersModal() {
+      const el = document.getElementById('orders-modal-content');
+      el.innerHTML = `
+        <h3 class="font-lora text-2xl font-bold text-forest mb-4">${bi('Lịch sử đơn hàng', 'Order History', { inline: true, enCls: 'text-base italic font-normal text-cinnamon' })}</h3>
+        ${!state.orders.length
+          ? `<p class="text-sm text-forest/70 py-8 text-center bg-white rounded-2xl border border-forest/15">${biText('Chưa có đơn hàng nào.', 'No orders placed yet.')}</p>`
+          : `<div class="space-y-3">${state.orders.map((o, idx) => `
+              <div class="bg-white rounded-2xl p-4 border border-forest/15 text-xs sm:text-sm space-y-1">
+                <div class="flex justify-between font-bold text-cinnamon"><span>${o.code}</span><span class="px-2 py-0.5 rounded-full bg-sage text-forest text-[11px]">${biText('Đã ghi nhận', 'Confirmed')} • ${o.date}</span></div>
+                <p>${o.name} — ${o.phone}</p>
+                <p class="text-forest/75">${o.address}</p>
+                <div class="flex justify-between items-center pt-1">
+                  <strong>${fmtPriceRaw(o.total)} (${o.payment})</strong>
+                  <button data-i="${idx}" type="button" class="cp-ord px-3 py-1 rounded-full bg-cream-warm border border-forest/20 text-[11px] font-semibold">${biText('Chép Zalo', 'Copy Zalo')}</button>
+                </div>
+              </div>
+            `).join('')}</div>`
+        }
+      `;
+      el.querySelectorAll('.cp-ord').forEach((b) => b.addEventListener('click', () => copySafe(orderSummaryStr(state.orders[Number(b.dataset.i)]), 'Đã sao chép đơn hàng!', 'Order copied!')));
+      const m = document.getElementById('orders-modal');
+      m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden';
+    }
+    function closeOrdersModal() { document.getElementById('orders-modal').classList.add('hidden'); document.getElementById('orders-modal').classList.remove('flex'); document.body.style.overflow = ''; }
+
+    function setLang(mode) {
+      state.lang = mode;
+      safeSetStr('ga_lang_mode', mode);
+      renderAll();
+    }
+
+    function renderAll() {
+      renderChrome();
+      renderFilters();
+      renderProducts();
+      renderQuiz();
+      refreshQR();
+      renderCart();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      document.querySelectorAll('.lang-pill').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+      document.getElementById('catalog-search').addEventListener('input', (e) => { state.search = e.target.value; renderProducts(); });
+      document.getElementById('sort-select').addEventListener('change', (e) => { state.sort = e.target.value; renderProducts(); });
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+      document.getElementById('open-cart-btn').addEventListener('click', openCart);
+      document.getElementById('cart-overlay').addEventListener('click', closeCart);
+      document.getElementById('header-qr-btn').addEventListener('click', openQRModal);
+      document.getElementById('close-qr-modal').addEventListener('click', closeQRModal);
+      document.getElementById('close-product-modal').addEventListener('click', closeProductModal);
+      document.getElementById('close-checkout-modal').addEventListener('click', closeCheckout);
+      document.getElementById('close-orders-modal').addEventListener('click', closeOrdersModal);
+    });
+  </script>
+</body>
+</html>
